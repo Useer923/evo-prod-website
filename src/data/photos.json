@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "src": "https://picsum.photos/seed/evo1/600/900",
+    "alt": "Portrait studio lumière naturelle",
+    "category": "Portrait",
+    "title": "Lumière naturelle"
+  },
+  {
+    "id": 2,
+    "src": "https://picsum.photos/seed/evo2/600/400",
+    "alt": "Portrait en extérieur",
+    "category": "Portrait",
+    "title": "Golden hour"
+  },
+  {
+    "id": 3,
+    "src": "https://picsum.photos/seed/evo3/600/750",
+    "alt": "Événement corporate",
+    "category": "Event",
+    "title": "Corporate"
+  },
+  {
+    "id": 4,
+    "src": "https://picsum.photos/seed/evo4/600/500",
+    "alt": "Portrait noir et blanc",
+    "category": "Portrait",
+    "title": "Noir & Blanc"
+  },
+  {
+    "id": 5,
+    "src": "https://picsum.photos/seed/evo5/600/800",
+    "alt": "Soirée événementielle",
+    "category": "Event",
+    "title": "Soirée"
+  },
+  {
+    "id": 6,
+    "src": "https://picsum.photos/seed/evo6/600/600",
+    "alt": "Portrait lifestyle",
+    "category": "Portrait",
+    "title": "Lifestyle"
+  },
+  {
+    "id": 7,
+    "src": "https://picsum.photos/seed/evo7/600/900",
+    "alt": "Conférence",
+    "category": "Event",
+    "title": "Conférence"
+  },
+  {
+    "id": 8,
+    "src": "https://picsum.photos/seed/evo8/600/700",
+    "alt": "Portrait en studio",
+    "category": "Portrait",
+    "title": "Studio"
+  },
+  {
+    "id": 9,
+    "src": "https://picsum.photos/seed/evo9/600/450",
+    "alt": "Shooting produit",
+    "category": "Event",
+    "title": "Produit"
+  }
+]

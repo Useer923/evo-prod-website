@@ -1,0 +1,111 @@
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Brand ── */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.logo span {
+  background: linear-gradient(
+    135deg,
+    #8A6F32 0%,
+    #C9A84C 35%,
+    #E8C97A 55%,
+    #C9A84C 75%,
+    #8A6F32 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+/* ── Liens ── */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.links a {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.links a:hover {
+  color: var(--color-gold);
+}
+
+/* ── Social ── */
+.social {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.insta {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 1.25rem;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.insta:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold-muted);
+}
+
+/* ── Copyright ── */
+.bottom {
+  max-width: 1200px;
+  margin: var(--space-md) auto 0;
+  text-align: center;
+}
+
+.bottom p {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}

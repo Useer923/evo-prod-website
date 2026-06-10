@@ -1,0 +1,36 @@
+:root {
+  /* ── Couleurs ── */
+  --color-bg:          #0A0A0A;
+  --color-surface:     #111111;
+  --color-border:      #1E1E1E;
+  --color-gold:        #C9A84C;
+  --color-gold-light:  #E8C97A;
+  --color-gold-muted:  #8A6F32;
+  --color-text:        #F0EDE8;
+  --color-text-muted:  #888888;
+
+  /* ── Typographie ── */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* ── Échelle de texte ── */
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.25rem;
+  --text-xl:    1.5rem;
+  --text-2xl:   2rem;
+  --text-3xl:   3rem;
+  --text-hero:  clamp(3rem, 8vw, 7rem);
+
+  /* ── Spacing ── */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  8rem;
+
+  /* ── Transitions ── */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 600ms ease;
+}
