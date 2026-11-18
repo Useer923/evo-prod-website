@@ -1,0 +1,152 @@
+{
+  "_note": "Tarifs valides le 2026-11-18 : 70 EUR l heure en solo, 5 EUR la photo retouchee supplementaire.",
+  "bookingUrl": "",
+  "prestations": [
+    {
+      "id": "portrait",
+      "title": "Séance portrait",
+      "duration": "1 h en studio",
+      "price": "70 €",
+      "includes": [
+        "Un échange avant la séance pour choisir tenues et ambiance",
+        "1 h de prise de vue en studio",
+        "Direction de pose tout au long de la séance",
+        "5 photos retouchées, choisies par vous",
+        "Galerie privée en ligne pendant 3 mois",
+        "Livraison sous 10 jours"
+      ],
+      "category": "Portraits",
+      "audience": "particuliers"
+    },
+    {
+      "id": "groupe",
+      "title": "Séance duo, famille ou groupe",
+      "duration": "1 h 30 en studio",
+      "price": "99 €",
+      "includes": [
+        "Jusqu'à 4 personnes",
+        "1 h 30 de prise de vue en studio",
+        "Photos d'ensemble et portraits individuels",
+        "10 photos retouchées, choisies par vous",
+        "Galerie privée en ligne pendant 3 mois",
+        "Livraison sous 10 jours"
+      ],
+      "category": "Groupes",
+      "audience": "particuliers"
+    },
+    {
+      "id": "evenement",
+      "title": "Événement",
+      "duration": "3 h sur place",
+      "price": "À partir de 180 €",
+      "quote": true,
+      "includes": [
+        "Un rendez-vous pour préparer le déroulé",
+        "3 h de reportage photo sur place",
+        "40 photos retouchées au minimum",
+        "Galerie privée à partager avec vos invités",
+        "Livraison sous 3 semaines"
+      ],
+      "category": "Événements",
+      "audience": "particuliers"
+    },
+    {
+      "id": "clip",
+      "audience": "professionnels",
+      "title": "Clip vidéo",
+      "duration": "Demi-journée de tournage",
+      "price": "À partir de 390 €",
+      "quote": true,
+      "category": "Clips",
+      "includes": [
+        "Un rendez-vous pour écrire le scénario et le découpage",
+        "4 h de tournage, en studio ou en extérieur",
+        "Montage, étalonnage et mixage du son",
+        "Un clip jusqu'à 4 min, en 4K",
+        "Une version verticale pour les réseaux",
+        "Livraison sous 3 semaines"
+      ]
+    },
+    {
+      "id": "mode",
+      "audience": "professionnels",
+      "title": "Marque de vêtements",
+      "duration": "3 h de shooting",
+      "price": "À partir de 250 €",
+      "quote": true,
+      "category": "Contenu",
+      "includes": [
+        "Un brief sur la collection et l'univers de la marque",
+        "3 h de shooting en studio ou en extérieur",
+        "Photos portées et photos produit",
+        "25 photos retouchées, prêtes pour le site et les réseaux",
+        "Droits d'utilisation commerciale inclus",
+        "Livraison sous 10 jours"
+      ]
+    },
+    {
+      "id": "food",
+      "audience": "professionnels",
+      "title": "Restaurants et food",
+      "duration": "2 h dans votre établissement",
+      "price": "À partir de 180 €",
+      "quote": true,
+      "category": "Food",
+      "includes": [
+        "Un repérage du lieu et de la carte",
+        "2 h de shooting sur place",
+        "20 photos retouchées des plats et de l'ambiance",
+        "Une vidéo courte pour Reels ou TikTok",
+        "Droits d'utilisation commerciale inclus",
+        "Livraison sous 10 jours"
+      ]
+    },
+    {
+      "id": "prestataires",
+      "audience": "professionnels",
+      "title": "Artisans et prestataires",
+      "duration": "2 h sur votre lieu de travail",
+      "price": "À partir de 160 €",
+      "quote": true,
+      "category": "Contenu",
+      "includes": [
+        "Un échange pour cerner votre activité et vos clients",
+        "2 h de shooting sur votre lieu de travail",
+        "15 photos retouchées : portrait, gestes du métier, lieu",
+        "Une vidéo courte de présentation",
+        "Droits d'utilisation commerciale inclus",
+        "Livraison sous 10 jours"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "label": "Photo retouchée supplémentaire",
+      "price": "5 €"
+    },
+    {
+      "label": "Pack de 10 photos retouchées supplémentaires",
+      "price": "40 €"
+    },
+    {
+      "label": "Personne supplémentaire (séance groupe)",
+      "price": "10 €"
+    },
+    {
+      "label": "Heure de reportage supplémentaire (événement)",
+      "price": "60 €"
+    },
+    {
+      "label": "Livraison express sous 72 h",
+      "price": "20 €"
+    },
+    {
+      "label": "Vidéo courte supplémentaire (Reels, TikTok)",
+      "price": "60 €"
+    },
+    {
+      "label": "Vidéo souvenir de 60 secondes",
+      "price": "90 €"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+.section {
+  padding: var(--space-lg) var(--space-lg) var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: var(--space-sm) auto;
+}
+
+.subtitle {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--color-text-muted);
+}
+
+.group + .group {
+  margin-top: var(--space-xl);
+}
+
+.groupTitle {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 3 cartes pour les particuliers, 4 pour les pros : la grille s'adapte */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-base), transform var(--transition-slow);
+}
+
+.card:hover {
+  border-color: var(--color-gold-muted);
+  transform: translateY(-4px);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.duration {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-2xl);
+  color: var(--color-gold-light);
+  margin: var(--space-sm) 0;
+}
+
+/* ── Photo + détail du bouquet ── */
+.visual {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Boîte 4/5 propre aux photos empilées : elle garde sa hauteur même sur tactile */
+.slides {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out), transform 1.2s var(--ease-out);
+}
+
+.imgOn {
+  opacity: 1;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 40%;
+  opacity: 0.35;
+  mix-blend-mode: lighten; /* l'emblème est sur fond noir : on ne garde que l'or */
+}
+
+.details {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-md);
+  background: linear-gradient(to top, rgba(11, 11, 11, 0.95) 30%, rgba(11, 11, 11, 0.6));
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.visual:hover .details,
+.visual:focus-visible .details {
+  opacity: 1;
+  transform: none;
+}
+
+.visual:hover .img,
+.visual:focus-visible .img {
+  transform: scale(1.04);
+}
+
+.detailsTitle {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-sm);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-md);
+}
+
+.body .price {
+  flex: 1;
+}
+
+.includes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.includes li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.includes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.button,
+.buttonGhost {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1rem;
+  transition: background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.button {
+  background: var(--color-gold);
+  color: var(--color-bg);
+}
+
+.button:hover {
+  background: var(--color-gold-light);
+}
+
+.buttonGhost {
+  border: 1px solid var(--color-gold-muted);
+  color: var(--color-gold-light);
+}
+
+.buttonGhost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-text);
+}
+
+.note {
+  text-align: center;
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ── Options ── */
+.options {
+  max-width: 760px;
+  margin: var(--space-xl) auto 0;
+}
+
+.optionsTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.optionsText {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin: 0.25rem 0 var(--space-md);
+}
+
+.optionsList li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.optionPrice {
+  font-family: var(--font-display);
+  color: var(--color-gold-light);
+  white-space: nowrap;
+}
+
+/* Écran tactile : pas de survol, le détail s'affiche sous la photo */
+@media (hover: none) {
+  .details {
+    position: static;
+    opacity: 1;
+    transform: none;
+    background: none;
+    padding: var(--space-md) var(--space-md) 0;
+  }
+
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: var(--space-md) var(--space-sm) var(--space-lg);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

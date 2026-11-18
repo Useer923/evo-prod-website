@@ -1,0 +1,92 @@
+/* Laisse la place à la barre de navigation fixe */
+.page {
+  padding-top: 7rem;
+  min-height: 70vh;
+}
+
+/* Bande pleine largeur sur une photo assombrie */
+.cta {
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  background:
+    linear-gradient(rgba(11, 11, 11, 0.78), rgba(11, 11, 11, 0.9)),
+    url('/photos/68_dsc02904.jpg') center 30% / cover;
+}
+
+.ctaQuote {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  color: var(--color-gold-light);
+  margin-bottom: var(--space-md);
+}
+
+.ctaButton {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: var(--color-gold);
+  padding: 1rem 2.25rem;
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.ctaButton:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-2px);
+}
+
+/* ── Mentions légales ── */
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--space-md) var(--space-lg);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.legal h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-3xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+.legal h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--color-gold);
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+.legal p + p {
+  margin-top: var(--space-xs);
+}
+
+.legal a {
+  color: var(--color-gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-xs);
+}
+
+/* Repère visible des champs à remplir avant la mise en ligne */
+.todo {
+  background: rgba(201, 164, 92, 0.15);
+  color: var(--color-gold-light);
+  padding: 0 0.25em;
+}

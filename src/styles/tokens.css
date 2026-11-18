@@ -1,16 +1,17 @@
 :root {
-  /* ── Couleurs ── */
-  --color-bg:          #0A0A0A;
-  --color-surface:     #111111;
-  --color-border:      #1E1E1E;
-  --color-gold:        #C9A84C;
-  --color-gold-light:  #E8C97A;
-  --color-gold-muted:  #8A6F32;
-  --color-text:        #F0EDE8;
-  --color-text-muted:  #888888;
+  /* ── Couleurs (livre de marque v2, chapitre 07) ── */
+  --color-bg:          #0B0B0B; /* Noir Profond */
+  --color-surface:     #1C1C1E; /* Anthracite */
+  --color-border:      #2A2A2C;
+  --color-gold:        #C9A45C; /* Or Signature */
+  --color-gold-light:  #F3D98B; /* Or Lumière */
+  --color-gold-muted:  #8F6A33; /* Bronze Profond */
+  --color-text:        #F8F8F6; /* Blanc Éditorial */
+  --color-text-muted:  #8E8E93; /* Gris Fumée */
+  --gradient-gold: linear-gradient(90deg, #8F6A33, #C9A45C, #F3D98B, #C9A45C, #8F6A33);
 
-  /* ── Typographie ── */
-  --font-display: 'Cormorant Garamond', serif;
+  /* ── Typographie (chapitre 08) ── */
+  --font-display: 'Montserrat', sans-serif;
   --font-body:    'Inter', sans-serif;
 
   /* ── Échelle de texte ── */
@@ -19,8 +20,8 @@
   --text-lg:    1.25rem;
   --text-xl:    1.5rem;
   --text-2xl:   2rem;
-  --text-3xl:   3rem;
-  --text-hero:  clamp(3rem, 8vw, 7rem);
+  --text-3xl:   clamp(2.25rem, 4.5vw, 3.5rem);
+  --text-hero:  clamp(2.5rem, 6vw, 4.5rem);
 
   /* ── Spacing ── */
   --space-xs:  0.5rem;
@@ -30,7 +31,8 @@
   --space-xl:  8rem;
 
   /* ── Transitions ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease;
-  --transition-slow: 600ms ease;
+  --transition-slow: 600ms var(--ease-out);
 }

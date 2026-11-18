@@ -1,0 +1,69 @@
+import styles from './Pages.module.css'
+
+// Champs à remplir avant la mise en ligne (chercher « À compléter » dans le projet)
+function Todo({ children }) {
+  return <mark className={styles.todo}>[À compléter : {children}]</mark>
+}
+
+function MentionsLegales() {
+  return (
+    <main className={styles.page}>
+      <title>Mentions légales · EVO PROD</title>
+      <article className={styles.legal}>
+        <p className={styles.eyebrow}>Informations</p>
+        <h1>Mentions légales et confidentialité</h1>
+
+        <h2>Éditeur du site</h2>
+        <p>
+          EVO PROD, <Todo>prénom et nom</Todo>, <Todo>statut, par exemple entrepreneur individuel</Todo>.<br />
+          SIRET : <Todo>numéro SIRET</Todo><br />
+          Adresse : <Todo>adresse postale</Todo><br />
+          Contact : <a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a>
+        </p>
+        <p>Directeur de la publication : <Todo>prénom et nom</Todo>.</p>
+
+        <h2>Hébergement</h2>
+        <p><Todo>nom, adresse et téléphone de l'hébergeur</Todo></p>
+
+        <h2>Propriété des contenus</h2>
+        <p>
+          Les photographies, vidéos, textes et logos de ce site appartiennent à EVO PROD.
+          Toute reproduction sans autorisation écrite est interdite.
+        </p>
+        <p>
+          Les personnes photographiées ont donné leur accord pour la diffusion de leur image.
+          Pour demander le retrait d'une photo, écrivez à{' '}
+          <a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a>.
+        </p>
+
+        <h2>Données personnelles</h2>
+        <p>
+          Le formulaire de contact recueille votre nom, votre adresse e-mail et votre message.
+          Ces données servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni
+          transmises à des tiers, sauf au service d'envoi d'e-mails EmailJS, qui achemine le message.
+        </p>
+        <p>
+          Les échanges sont conservés 3 ans au plus après le dernier contact, puis supprimés.
+        </p>
+        <p>
+          La réservation et le paiement en ligne sont gérés par SumUp, qui traite vos données de
+          paiement selon sa propre politique de confidentialité. EVO PROD n'a jamais accès à vos
+          coordonnées bancaires.
+        </p>
+        <p>
+          Vous pouvez accéder à vos données, les corriger, les supprimer ou vous opposer à leur
+          utilisation en écrivant à <a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a>.
+          Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+          Ce site ne dépose aucun cookie de suivi ni de publicité. Les polices de caractères sont
+          chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.
+        </p>
+      </article>
+    </main>
+  )
+}
+
+export default MentionsLegales

@@ -27,11 +27,11 @@ function Contact() {
   return (
     <section className={styles.section}>
       <div className={styles.header}>
-        <p className={styles.eyebrow}>Me contacter</p>
-        <h2 className={styles.title}>Travaillons ensemble</h2>
+        <p className={styles.eyebrow}>Contact</p>
+        <h1 className={styles.title}>Parlons de votre projet</h1>
         <div className={styles.divider} />
         <p className={styles.subtitle}>
-          {"Un projet en tête ? Décrivez-moi votre idée, je vous réponds rapidement."}
+          {"Mariage, concert, tournage ou séance sur mesure : décrivez votre idée, je vous réponds sous 48 h."}
         </p>
       </div>
 
@@ -39,9 +39,11 @@ function Contact() {
         <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.row}>
             <div className={styles.field}>
-              <label className={styles.label}>Nom</label>
+              <label htmlFor="from_name" className={styles.label}>Nom</label>
               <input
+                id="from_name"
                 type="text"
+                autoComplete="name"
                 name="from_name"
                 required
                 placeholder="Votre nom"
@@ -49,9 +51,11 @@ function Contact() {
               />
             </div>
             <div className={styles.field}>
-              <label className={styles.label}>Email</label>
+              <label htmlFor="from_email" className={styles.label}>Email</label>
               <input
+                id="from_email"
                 type="email"
+                autoComplete="email"
                 name="from_email"
                 required
                 placeholder="votre@email.com"
@@ -61,12 +65,13 @@ function Contact() {
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>Message</label>
+            <label htmlFor="message" className={styles.label}>Message</label>
             <textarea
+              id="message"
               name="message"
               required
               rows={6}
-              placeholder={"Décrivez votre projet..."}
+              placeholder={"Type de projet, date, lieu, nombre de personnes…"}
               className={styles.textarea}
             />
           </div>
@@ -76,23 +81,23 @@ function Contact() {
             disabled={status === 'sending'}
             className={styles.submit}
           >
-            {status === 'sending' ? 'Envoi en cours...' : 'Envoyer le message'}
+            {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'}
           </button>
 
           {status === 'success' && (
-            <p className={styles.success}>
-              {"Message envoyé ! Je vous réponds tres vite."}
+            <p className={styles.success} role="status">
+              {"Message envoyé. Je vous réponds très vite."}
             </p>
           )}
           {status === 'error' && (
-            <p className={styles.error}>
-              {"Une erreur. Contactez-moi sur Instagram."}
+            <p className={styles.error} role="alert">
+              {"L'envoi n'a pas fonctionné. Écrivez-moi à contact@evoproduction.fr ou sur Instagram."}
             </p>
           )}
         </form>
 
         <div className={styles.social}>
-          <p className={styles.socialLabel}>{"Où retrouvez-moi sur"}</p>
+          <p className={styles.socialLabel}>{"Retrouvez-moi sur"}</p>
           <a
             href="https://instagram.com/e.v.o_prod"
             target="_blank"
@@ -102,7 +107,7 @@ function Contact() {
             @e.v.o_prod
           </a>
           <p className={styles.socialSub}>
-            {"Réponse rapide garantie via Instagram"}
+            {"Ou par mail : contact@evoproduction.fr"}
           </p>
         </div>
       </div>

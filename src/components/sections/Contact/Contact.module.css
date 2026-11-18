@@ -11,9 +11,10 @@
 }
 
 .eyebrow {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  letter-spacing: 0.3em;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--color-gold);
   margin-bottom: var(--space-xs);
@@ -22,15 +23,16 @@
 .title {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 300;
+  font-weight: 600;
   color: var(--color-text);
-  letter-spacing: 0.1em;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .divider {
   width: 60px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
   margin: var(--space-sm) auto;
 }
 
@@ -198,5 +200,10 @@
 
   .title {
     font-size: var(--text-2xl);
+  }
+}
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-lg) var(--space-sm);
   }
 }

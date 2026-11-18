@@ -37,22 +37,38 @@ ul, ol {
   list-style: none;
 }
 
+/* Lumière de scène : deux halos chauds très discrets (l'or reste rare, règle 70/20/10) */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 15% 25%, rgba(201,168,76,0.12) 0%, transparent 30%),
-    radial-gradient(circle at 85% 65%, rgba(201,168,76,0.09) 0%, transparent 25%),
-    radial-gradient(circle at 50% 85%, rgba(201,168,76,0.07) 0%, transparent 20%),
-    radial-gradient(circle at 75% 15%, rgba(232,201,122,0.08) 0%, transparent 22%),
-    radial-gradient(circle at 30% 70%, rgba(201,168,76,0.06) 0%, transparent 18%);
-  filter: blur(40px);
+    radial-gradient(ellipse at 20% 0%, rgba(201,164,92,0.07) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, rgba(243,217,139,0.04) 0%, transparent 40%);
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
 html, body {
   overflow-x: hidden;
   width: 100%;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

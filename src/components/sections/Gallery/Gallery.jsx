@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Masonry from 'react-masonry-css'
+import { motion, AnimatePresence } from 'framer-motion'
 import photos from '../../../data/photos.json'
+import Reveal from '../../ui/Reveal'
 import styles from './Gallery.module.css'
 
-const CATEGORIES = ['Tous', 'Portrait', 'Event']
+const CATEGORIES = ['Tous', 'Portraits', 'Groupes', 'Contenu']
 
 const BREAKPOINTS = {
   default: 3,
@@ -13,28 +15,42 @@ const BREAKPOINTS = {
 
 function Gallery() {
   const [activeFilter, setActiveFilter] = useState('Tous')
-  const [lightbox, setLightbox] = useState(null)
+  const [index, setIndex] = useState(null)
 
-  const filtered = activeFilter === 'Tous'
-    ? photos
-    : photos.filter(p => p.category === activeFilter)
+  const list = activeFilter === 'Tous' ? photos : photos.filter(p => p.category === activeFilter)
+
+  const current = index === null ? null : list[index]
+
+  useEffect(() => {
+    if (index === null) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setIndex(null)
+      if (e.key === 'ArrowRight') setIndex(i => (i + 1) % list.length)
+      if (e.key === 'ArrowLeft') setIndex(i => (i - 1 + list.length) % list.length)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [index, list.length])
 
   return (
     <section className={styles.section}>
 
-      {/* Titre */}
-      <div className={styles.header}>
+      <Reveal className={styles.header}>
         <p className={styles.eyebrow}>Portfolio</p>
-        <h2 className={styles.title}>La Galerie</h2>
+        <h1 className={styles.title}>Le portfolio</h1>
         <div className={styles.divider} />
-      </div>
+      </Reveal>
 
-      {/* Filtres */}
-      <div className={styles.filters}>
+      <div className={styles.filters} role="group" aria-label="Filtrer les photos">
         {CATEGORIES.map(cat => (
           <button
             key={cat}
             onClick={() => setActiveFilter(cat)}
+            aria-pressed={activeFilter === cat}
             className={`${styles.filter} ${activeFilter === cat ? styles.filterActive : ''}`}
           >
             {cat}
@@ -42,40 +58,70 @@ function Gallery() {
         ))}
       </div>
 
-      {/* Grille Masonry */}
       <Masonry
         breakpointCols={BREAKPOINTS}
         className={styles.grid}
         columnClassName={styles.column}
       >
-        {filtered.map(photo => (
-          <div
-            key={photo.id}
-            className={styles.item}
-            onClick={() => setLightbox(photo)}
-          >
-            <img src={photo.src} alt={photo.alt} className={styles.img} />
-            <div className={styles.itemOverlay}>
-              <p className={styles.itemTitle}>{photo.title}</p>
-              <p className={styles.itemCategory}>{photo.category}</p>
-            </div>
-          </div>
+        {list.map((photo, i) => (
+          <Reveal key={photo.id} delay={(i % 3) * 0.08}>
+            <button className={styles.item} onClick={() => setIndex(i)} aria-label={`Agrandir : ${photo.title}`}>
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+                className={styles.img}
+              />
+              <span className={styles.itemOverlay}>
+                <span className={styles.itemTitle}>{photo.title}</span>
+                <span className={styles.itemCategory}>{photo.category}</span>
+              </span>
+            </button>
+          </Reveal>
         ))}
       </Masonry>
 
-      {/* Lightbox */}
-      {lightbox && (
-        <div className={styles.lightbox} onClick={() => setLightbox(null)}>
-          <button className={styles.close} onClick={() => setLightbox(null)}>✕</button>
-          <img
-            src={lightbox.src}
-            alt={lightbox.alt}
-            className={styles.lightboxImg}
-            onClick={e => e.stopPropagation()}
-          />
-          <p className={styles.lightboxTitle}>{lightbox.title}</p>
-        </div>
-      )}
+      <AnimatePresence>
+        {current && (
+          <motion.div
+            className={styles.lightbox}
+            onClick={() => setIndex(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={current.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <button className={styles.close} onClick={() => setIndex(null)} aria-label="Fermer" autoFocus>✕</button>
+            <button
+              className={`${styles.arrow} ${styles.prev}`}
+              onClick={e => { e.stopPropagation(); setIndex((index - 1 + list.length) % list.length) }}
+              aria-label="Photo précédente"
+            >‹</button>
+            <motion.img
+              key={current.id}
+              src={current.src}
+              alt={current.alt}
+              className={styles.lightboxImg}
+              onClick={e => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <button
+              className={`${styles.arrow} ${styles.next}`}
+              onClick={e => { e.stopPropagation(); setIndex((index + 1) % list.length) }}
+              aria-label="Photo suivante"
+            >›</button>
+            <p className={styles.lightboxTitle}>{current.title}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </section>
   )

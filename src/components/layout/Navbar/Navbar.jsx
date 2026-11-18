@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { LINKS } from '../../../data/links'
 import { useState, useEffect } from 'react'
 import styles from './Navbar.module.css'
 
@@ -8,30 +9,33 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const linkClass = ({ isActive }) => isActive ? styles.active : ''
+
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
-      <nav className={styles.nav}>
+    <header className={`${styles.header} ${scrolled || menuOpen ? styles.scrolled : ''}`}>
+      <nav className={styles.nav} aria-label="Navigation principale">
 
         <NavLink to="/" className={styles.logo}>
-          E.V.O <span>Prod</span>
+          <img src="/brand/logo-principal-or.png" alt="EVO PROD, accueil" width="640" height="225" />
         </NavLink>
 
-        {/* Liens desktop */}
         <ul className={styles.links}>
-          <li><NavLink to="/" className={({ isActive }) => isActive ? styles.active : ''}>Accueil</NavLink></li>
-          <li><NavLink to="/galerie" className={({ isActive }) => isActive ? styles.active : ''}>Galerie</NavLink></li>
-          <li><NavLink to="/a-propos" className={({ isActive }) => isActive ? styles.active : ''}>À propos</NavLink></li>
-          <li><NavLink to="/contact" className={({ isActive }) => isActive ? styles.active : ''}>Contact</NavLink></li>
+          {LINKS.map(l => (
+            <li key={l.to}><NavLink to={l.to} end className={linkClass}>{l.label}</NavLink></li>
+          ))}
         </ul>
 
-        {/* Bouton hamburger */}
         <button
           className={styles.hamburger}
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={menuOpen}
+          aria-controls="menu-mobile"
         >
           <span className={`${styles.bar} ${menuOpen ? styles.bar1Open : ''}`} />
           <span className={`${styles.bar} ${menuOpen ? styles.bar2Open : ''}`} />
@@ -40,13 +44,11 @@ function Navbar() {
 
       </nav>
 
-      {/* Menu mobile */}
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
+      <div id="menu-mobile" className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
         <ul className={styles.mobileLinks}>
-          <li><NavLink to="/" onClick={() => setMenuOpen(false)}>Accueil</NavLink></li>
-          <li><NavLink to="/galerie" onClick={() => setMenuOpen(false)}>Galerie</NavLink></li>
-          <li><NavLink to="/a-propos" onClick={() => setMenuOpen(false)}>À propos</NavLink></li>
-          <li><NavLink to="/contact" onClick={() => setMenuOpen(false)}>Contact</NavLink></li>
+          {LINKS.map(l => (
+            <li key={l.to}><NavLink to={l.to} end className={linkClass} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>{l.label}</NavLink></li>
+          ))}
         </ul>
       </div>
 

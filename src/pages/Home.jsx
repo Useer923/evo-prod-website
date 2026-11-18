@@ -1,15 +1,21 @@
+import { Link } from 'react-router-dom'
 import Hero from '../components/sections/Hero/Hero'
-import Gallery from '../components/sections/Gallery/Gallery'
 import About from '../components/sections/About/About'
-import Contact from '../components/sections/Contact/Contact'
+import FavStrip from '../components/sections/FavStrip/FavStrip'
+import Reveal from '../components/ui/Reveal'
+import styles from './Pages.module.css'
 
 function Home() {
   return (
     <main>
+      <title>EVO PROD · Photographie et vidéographie</title>
       <Hero />
-      <Gallery />
+      <FavStrip />
       <About />
-      <Contact />
+      <Reveal className={styles.cta}>
+        <p className={styles.ctaQuote}>Votre prochaine image commence par une date.</p>
+        <Link to="/reserver" className={styles.ctaButton}>Réserver une séance</Link>
+      </Reveal>
     </main>
   )
 }

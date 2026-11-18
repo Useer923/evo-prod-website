@@ -1,74 +1,44 @@
+import Reveal from '../../ui/Reveal'
 import styles from './About.module.css'
+
+const VALUES = [
+  { n: 'I', title: 'Le regard', text: "Voir ce que les autres ne voient pas : l'instant, le détail, la lumière juste." },
+  { n: 'II', title: "L'exigence", text: 'Un rendu soigné à chaque étape, de la prise de vue à la livraison.' },
+  { n: 'III', title: "L'élégance", text: 'Une présence discrète sur le terrain, un résultat qui marque.' },
+]
 
 function About() {
   return (
-    <section className={styles.section}>
+    <section className={styles.band}>
+    <div className={styles.section}>
 
-      {/* Header */}
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>À propos</p>
-        <h2 className={styles.title}>La vision derrière l'objectif</h2>
+      <Reveal className={styles.header}>
+        <p className={styles.eyebrow}>Le manifeste</p>
+        <h2 className={styles.title}>Capter une image ne suffit plus.</h2>
         <div className={styles.divider} />
-      </div>
+      </Reveal>
 
-      {/* Contenu principal */}
       <div className={styles.content}>
-        <div className={styles.statement}>
+        <Reveal className={styles.statement} delay={0.1}>
           <p>
-            Chaque image est une décision. Un cadre choisi, une lumière attendue, 
-            un instant anticipé. Chez E.V.O Prod, rien n'est laissé au hasard — 
-            chaque projet est abordé avec la même exigence : celle de livrer 
-            un travail qui dure.
+            Il faut saisir l'invisible, maîtriser l'ombre et sculpter la lumière.
+            L'énergie brute d'un concert, l'émotion fugace d'un mariage, la précision
+            d'un tournage : EVO PROD transforme une fraction de seconde en une image
+            qui traverse le temps.
           </p>
-          <p>
-            La photographie et la vidéo sont des langages. Je les parle avec 
-            rigueur et avec passion — pour transformer vos idées en images 
-            qui racontent, qui touchent, qui restent.
-          </p>
-        </div>
+        </Reveal>
 
-        {/* Les 3 piliers */}
         <div className={styles.pillars}>
-          <div className={styles.pillar}>
-            <span className={styles.pillarNumber}>01</span>
-            <h3 className={styles.pillarTitle}>Rigueur</h3>
-            <p className={styles.pillarText}>
-              Chaque détail compte. De la préparation du shooting à la 
-              livraison finale, j'applique une méthodologie précise pour 
-              garantir un résultat à la hauteur de vos attentes.
-            </p>
-          </div>
-
-          <div className={styles.pillar}>
-            <span className={styles.pillarNumber}>02</span>
-            <h3 className={styles.pillarTitle}>Professionnalisme</h3>
-            <p className={styles.pillarText}>
-              Respect des délais, communication claire, livrables soignés. 
-              Travailler avec E.V.O Prod c'est choisir un partenaire fiable 
-              autant qu'un artiste exigeant.
-            </p>
-          </div>
-
-          <div className={styles.pillar}>
-            <span className={styles.pillarNumber}>03</span>
-            <h3 className={styles.pillarTitle}>Vision artistique</h3>
-            <p className={styles.pillarText}>
-              Au-delà de la technique, c'est un regard. Une sensibilité 
-              développée pour capturer non pas ce qui est visible, 
-              mais ce qui est ressenti.
-            </p>
-          </div>
+          {VALUES.map((v, i) => (
+            <Reveal key={v.n} className={styles.pillar} delay={0.1 * i}>
+              <span className={styles.pillarNumber}>{v.n}</span>
+              <h3 className={styles.pillarTitle}>{v.title}</h3>
+              <p className={styles.pillarText}>{v.text}</p>
+            </Reveal>
+          ))}
         </div>
-
-        {/* Citation */}
-        <div className={styles.quote}>
-          <p className={styles.quoteText}>
-            "Je ne fige pas des moments — je construis des souvenirs."
-          </p>
-          <span className={styles.quoteAuthor}>— E.V.O Prod</span>
-        </div>
-
       </div>
+    </div>
     </section>
   )
 }

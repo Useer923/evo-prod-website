@@ -11,9 +11,10 @@
 }
 
 .eyebrow {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  letter-spacing: 0.3em;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--color-gold);
   margin-bottom: var(--space-xs);
@@ -22,15 +23,16 @@
 .title {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 300;
+  font-weight: 600;
   color: var(--color-text);
-  letter-spacing: 0.1em;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .divider {
   width: 60px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
   margin: var(--space-sm) auto 0;
 }
 
@@ -80,19 +82,26 @@
 /* ── Photo item ── */
 .item {
   position: relative;
+  display: block;
+  width: 100%;
   overflow: hidden;
-  cursor: pointer;
-  border: 1px solid var(--color-border);
+  cursor: zoom-in;
+  padding: 0;
+  text-align: left;
 }
 
 .img {
   width: 100%;
+  height: auto;
   display: block;
-  transition: transform var(--transition-slow);
+  transition: transform 1.2s var(--ease-out), filter 1.2s var(--ease-out);
+  filter: brightness(0.92);
 }
 
-.item:hover .img {
+.item:hover .img,
+.item:focus-visible .img {
   transform: scale(1.04);
+  filter: brightness(1.02);
 }
 
 .itemOverlay {
@@ -107,21 +116,21 @@
   transition: opacity var(--transition-base);
 }
 
-.item:hover .itemOverlay {
+.item:hover .itemOverlay,
+.item:focus-visible .itemOverlay {
   opacity: 1;
 }
 
 .itemTitle {
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 300;
+  font-weight: 600;
   color: var(--color-text);
-  letter-spacing: 0.05em;
 }
 
 .itemCategory {
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: 0.75rem;
   color: var(--color-gold);
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -160,7 +169,6 @@
   max-height: 85vh;
   max-width: 90vw;
   object-fit: contain;
-  border: 1px solid var(--color-border);
   cursor: default;
 }
 
@@ -171,4 +179,43 @@
   color: var(--color-text-muted);
   letter-spacing: 0.1em;
   margin-top: var(--space-sm);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  padding: 1rem;
+  z-index: 201;
+  transition: color var(--transition-fast);
+}
+
+.arrow:hover {
+  color: var(--color-gold);
+}
+
+.prev { left: 0.5rem; }
+.next { right: 0.5rem; }
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .filters {
+    gap: var(--space-xs);
+  }
+
+  .filter {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .arrow {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
 }

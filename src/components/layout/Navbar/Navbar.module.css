@@ -4,9 +4,9 @@
   left: 0;
   right: 0;
   z-index: 100;
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
   background: transparent;
-  border-bottom: 1px solid var(--color-gold);
+  border-bottom: 1px solid transparent;
   transition:
     background var(--transition-slow),
     border-color var(--transition-slow),
@@ -14,10 +14,11 @@
 }
 
 .scrolled {
-  background: rgba(10, 10, 10, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  padding: var(--space-md) var(--space-lg);
+  background: rgba(11, 11, 11, 0.85);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-xs) var(--space-lg);
 }
 
 .nav {
@@ -28,27 +29,9 @@
   justify-content: space-between;
 }
 
-.logo {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--color-text);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.logo span {
-  background: linear-gradient(
-    135deg,
-    #8A6F32 0%,
-    #C9A84C 35%,
-    #E8C97A 55%,
-    #C9A84C 75%,
-    #8A6F32 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.logo img {
+  width: 220px; /* taille minimale écran du logo principal (chapitre 05) */
+  height: auto;
 }
 
 /* ── Desktop links ── */
@@ -109,7 +92,7 @@
   max-height: 0;
   overflow: hidden;
   transition: max-height var(--transition-slow);
-  background: rgba(10, 10, 10, 0.97);
+  background: transparent;
   backdrop-filter: blur(12px);
 }
 
@@ -126,7 +109,7 @@
 
 .mobileLinks a {
   font-family: var(--font-display);
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: 300;
   letter-spacing: 0.1em;
   color: var(--color-text-muted);
@@ -160,7 +143,4 @@
     display: block;
   }
 
-  .logo {
-    font-size: var(--text-lg);
-  }
 }

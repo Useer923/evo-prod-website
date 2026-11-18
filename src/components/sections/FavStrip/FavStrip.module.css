@@ -1,0 +1,71 @@
+.strip {
+  overflow: hidden;
+  padding: var(--space-lg) 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 70s linear infinite;
+}
+
+/* Pause au survol et au clavier */
+.strip:hover .track,
+.strip:focus-within .track {
+  animation-play-state: paused;
+}
+
+/* Marge à droite plutôt que gap : les deux moitiés font la même largeur, la boucle ne saute pas */
+.item {
+  display: block;
+  margin-right: 12px;
+  overflow: hidden;
+}
+
+.item img {
+  height: 380px;
+  width: auto;
+  object-fit: cover;
+  filter: saturate(0.9);
+  transition: transform 1s var(--ease-out), filter var(--transition-slow);
+}
+
+.item:hover img,
+.item:focus-visible img {
+  transform: scale(1.04);
+  filter: none;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.more {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.more a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  border-bottom: 1px solid var(--color-gold-muted);
+  padding-bottom: 0.35rem;
+  transition: color var(--transition-fast);
+}
+
+.more a:hover {
+  color: var(--color-gold-light);
+}
+
+/* Sans animation : on laisse faire défiler à la main */
+@media (prefers-reduced-motion: reduce) {
+  .strip { overflow-x: auto; }
+}
+
+@media (max-width: 768px) {
+  .item img { height: 260px; }
+}
