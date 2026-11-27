@@ -16,7 +16,7 @@ const PRICES = [
 
 
 function Hero() {
-  const [color, setColor] = useState(false)
+  const [color, setColor] = useState(true)
 
   return (
     <section className={styles.hero}>
