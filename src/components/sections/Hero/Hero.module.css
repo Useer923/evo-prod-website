@@ -14,6 +14,7 @@
 }
 
 .content {
+  grid-row: span 2; /* la photo et les prix se partagent la 2e colonne */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -83,6 +84,31 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm) var(--space-md);
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: calc(var(--space-lg) * -1 + var(--space-sm)); /* rapproche les prix de la photo malgré l'écart de la grille */
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.prices span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.prices strong {
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.prices:hover {
+  color: var(--color-text);
 }
 
 .link {
@@ -209,6 +235,14 @@
 
   .visual {
     order: -1;
+  }
+
+  .content {
+    grid-row: auto;
+  }
+
+  .prices {
+    margin-top: 0;
   }
 
   .visual img {

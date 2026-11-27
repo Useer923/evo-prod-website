@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import data from '../../../data/prestations.json'
 import Pill from '../../ui/Pill'
 import styles from './Hero.module.css'
 
@@ -7,6 +8,18 @@ import styles from './Hero.module.css'
 const SECTORS = ['Portraits', 'Duos', 'Familles', 'Groupes', 'Événements', 'Clips', 'Artisans', 'Prestataires', 'Studio', 'Extérieur']
 // Chaque moitié de la bande doit être plus large que l'écran, sinon un vide apparaît : 2 tours par moitié, 4 en tout
 const BAND = Array(4).fill(SECTORS).flat()
+
+// Prix tirés de prestations.json, en une ligne discrète (la rangée de cartes chargeait trop l'accueil)
+const byId = id => data.prestations.find(p => p.id === id)
+const from = id => {
+  const n = String(byId(id).price).match(/\d+/)
+  return n ? `dès ${n[0]} €` : byId(id).price.toLowerCase()
+}
+const PRICES = [
+  ['Portrait', from('portrait')],
+  ['Duo, famille, groupe', from('groupe')],
+  ['Événement', from('evenement')],
+]
 
 function Hero() {
   const [color, setColor] = useState(false)
@@ -54,6 +67,13 @@ function Hero() {
             </span>
           </figcaption>
         </figure>
+
+        {/* Sous la photo sur ordinateur, sous les boutons sur téléphone */}
+        <Link to="/reserver" className={styles.prices}>
+          {PRICES.map(([name, price]) => (
+            <span key={name}>{name} <strong>{price}</strong></span>
+          ))}
+        </Link>
       </div>
 
       {/* Bande qui défile (choix de l'utilisateur) ; la copie est cachée aux lecteurs d'écran */}
