@@ -339,5 +339,68 @@
     "title": "Halo",
     "alt": "Portrait en studio · Halo",
     "fav": true
+  },
+  {
+    "id": 69,
+    "src": "/photos/69_img5606.jpg",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Plateaux",
+    "alt": "Danseuses en robes colorées portant des plateaux sur la tête, sur scène"
+  },
+  {
+    "id": 70,
+    "src": "/photos/70_img5609.jpg",
+    "width": 1600,
+    "height": 1066,
+    "category": "Événements",
+    "title": "Cortège",
+    "alt": "Rangée de danseuses souriantes, plateaux en équilibre sur la tête"
+  },
+  {
+    "id": 71,
+    "src": "/photos/71_img5659.jpg",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Sous le projecteur",
+    "alt": "Danseuse en jupe rose et foulard noué, éclairée par un projecteur"
+  },
+  {
+    "id": 72,
+    "src": "/photos/72_img6452.jpg",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Duo",
+    "alt": "Chanteuse et chanteur en madras sur scène, sous des faisceaux de lumière colorés"
+  },
+  {
+    "id": 73,
+    "src": "/photos/73_img6751.jpg",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Ombrelle",
+    "alt": "Danseuse en jupe madras tenant une ombrelle de dentelle"
+  },
+  {
+    "id": 74,
+    "src": "/photos/74_img6862.jpg",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Madras",
+    "alt": "Danseuse en jupe madras et volants blancs, percussionnistes derrière elle"
+  },
+  {
+    "id": 75,
+    "src": "/photos/75_img7203.jpg",
+    "width": 980,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Coiffes",
+    "alt": "Danseuses en costumes dorés et coiffes sculptées, de profil"
   }
 ]

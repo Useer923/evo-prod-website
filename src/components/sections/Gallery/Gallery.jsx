@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import photos from '../../../data/photos.json'
 import styles from './Gallery.module.css'
 
-const CATEGORIES = ['Tous', 'Portraits', 'Groupes', 'Contenu']
+const CATEGORIES = ['Tous', 'Portraits', 'Groupes', 'Événements', 'Contenu']
 
 const BREAKPOINTS = {
   default: 3,
