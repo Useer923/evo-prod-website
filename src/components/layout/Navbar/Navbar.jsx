@@ -22,6 +22,7 @@ function Navbar() {
 
   return (
     <>
+      <a href="#contenu" className={styles.skip}>Aller au contenu</a>
       <header className={`${styles.header} ${scrolled || menuOpen ? styles.scrolled : ''}`}>
         <nav className={styles.nav} aria-label="Navigation principale">
 

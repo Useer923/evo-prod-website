@@ -58,7 +58,9 @@ function Card({ p }) {
               srcSet={srcSet(ph.src, ph.width)}
               sizes="(max-width: 900px) 90vw, 30vw"
               alt=""
-              loading="lazy"
+              // Les photos sont empilées dans la carte : la 1re passe avant les autres, qui chargent ensuite
+              loading={k === 0 ? 'eager' : 'lazy'}
+              fetchPriority={k === 0 ? 'high' : 'low'}
               decoding="async"
               className={`${styles.img} ${k === current ? styles.imgOn : ''}`}
             />

@@ -3,7 +3,7 @@ import styles from './Pages.module.css'
 
 function Reserver() {
   return (
-    <main className={styles.page}>
+    <main id="contenu" className={styles.page}>
       <title>Réserver une séance · EVO PROD</title>
       <Prestations />
     </main>

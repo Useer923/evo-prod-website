@@ -7,7 +7,7 @@ import styles from './Pages.module.css'
 
 function Home() {
   return (
-    <main>
+    <main id="contenu">
       <title>EVO PROD · Photographie et vidéographie</title>
       <Hero />
       <FavStrip />

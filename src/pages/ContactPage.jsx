@@ -3,7 +3,7 @@ import styles from './Pages.module.css'
 
 function ContactPage() {
   return (
-    <main className={styles.page}>
+    <main id="contenu" className={styles.page}>
       <title>Contact · EVO PROD</title>
       <Contact />
     </main>

@@ -97,8 +97,12 @@
 .hamburger {
   display: none;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 5px;
-  padding: 4px;
+  min-width: 44px; /* zone de clic confortable au doigt */
+  min-height: 44px;
+  margin-right: -10px; /* garde les traits alignés sur le bord comme avant */
   z-index: 101;
 }
 
@@ -203,4 +207,21 @@
     text-transform: uppercase;
     box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
   }
+}
+
+/* Lien d'évitement : caché, il apparaît au premier appui sur Tab */
+.skip {
+  position: fixed;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-gold);
+  color: var(--color-bg);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
 }

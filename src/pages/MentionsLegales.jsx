@@ -7,7 +7,7 @@ function Todo({ children }) {
 
 function MentionsLegales() {
   return (
-    <main className={styles.page}>
+    <main id="contenu" className={styles.page}>
       <title>Mentions légales · EVO PROD</title>
       <article className={styles.legal}>
         <header className={styles.legalHeader}>

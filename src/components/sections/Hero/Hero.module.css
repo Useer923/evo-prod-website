@@ -140,7 +140,8 @@
   letter-spacing: inherit;
   text-transform: inherit;
   color: inherit;
-  padding: 0 0 2px;
+  padding: 6px 0 2px; /* zone de clic d'au moins 24 px de haut */
+  margin-top: -6px;
   border-bottom: 1px solid transparent;
 }
 
