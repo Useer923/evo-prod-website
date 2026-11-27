@@ -166,6 +166,7 @@
 .lightbox {
   position: fixed;
   inset: 0;
+  overscroll-behavior: contain;
   background: rgba(0, 0, 0, 0.95);
   z-index: 200;
   display: flex;

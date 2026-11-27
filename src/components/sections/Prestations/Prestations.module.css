@@ -295,6 +295,7 @@
 
 .optionPrice {
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--color-gold);
   white-space: nowrap;

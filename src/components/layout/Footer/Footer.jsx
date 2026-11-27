@@ -18,7 +18,7 @@ function Footer() {
       <div className={styles.wrapper}>
 
         <div className={styles.brand}>
-          <img src="/brand/logo-principal-or.png" alt="EVO PROD, l'art de figer ce qui compte" width="640" height="225" className={styles.logo} />
+          <img src="/brand/logo-principal-or.png" alt="EVO PROD, l'art de figer ce qui compte" width="640" height="225" loading="lazy" decoding="async" className={styles.logo} />
         </div>
 
         <dl className={styles.info}>

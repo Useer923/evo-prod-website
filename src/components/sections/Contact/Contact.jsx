@@ -57,6 +57,7 @@ function Contact() {
                 id="from_email"
                 type="email"
                 autoComplete="email"
+                spellCheck={false}
                 name="from_email"
                 required
                 placeholder="votre@email.com"
