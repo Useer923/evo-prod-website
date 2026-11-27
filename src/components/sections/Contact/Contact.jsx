@@ -27,9 +27,10 @@ function Contact() {
   return (
     <section className={styles.section}>
       <div className={styles.header}>
-        <p className={styles.eyebrow}>Contact</p>
-        <h1 className={styles.title}>Parlons de votre projet</h1>
-        <div className={styles.divider} />
+        <div>
+          <p className={styles.eyebrowLabel}>Contact</p>
+          <h1 className={styles.title}>Parlons de<br /><span className={styles.gold}>votre projet.</span></h1>
+        </div>
         <p className={styles.subtitle}>
           {"Mariage, concert, tournage ou séance sur mesure : décrivez votre idée, je vous réponds sous 48 h."}
         </p>
@@ -81,6 +82,7 @@ function Contact() {
             disabled={status === 'sending'}
             className={styles.submit}
           >
+            <span className={styles.submitIcon} aria-hidden="true">→</span>
             {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'}
           </button>
 
@@ -96,20 +98,20 @@ function Contact() {
           )}
         </form>
 
-        <div className={styles.social}>
-          <p className={styles.socialLabel}>{"Retrouvez-moi sur"}</p>
-          <a
-            href="https://instagram.com/e.v.o_prod"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.instagram}
-          >
-            @e.v.o_prod
-          </a>
-          <p className={styles.socialSub}>
-            {"Ou par mail : contact@evoproduction.fr"}
-          </p>
-        </div>
+        <dl className={styles.social}>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd><a href="https://instagram.com/e.v.o_prod" target="_blank" rel="noopener noreferrer">@e.v.o_prod</a></dd>
+          </div>
+          <div>
+            <dt>Zone</dt>
+            <dd>Hauts-de-Seine (92)</dd>
+          </div>
+        </dl>
       </div>
     </section>
   )

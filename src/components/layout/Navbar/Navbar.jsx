@@ -64,8 +64,8 @@ function Navbar() {
         </div>
       </header>
 
-      {/* Barre fixe en bas sur téléphone, sauf sur la page Réserver elle-même */}
-      {pathname !== '/reserver' && (
+      {/* Barre fixe en bas sur téléphone, sauf sur Réserver (déjà là) et Contact (elle cacherait le formulaire) */}
+      {pathname !== '/reserver' && pathname !== '/contact' && (
         <Link to="/reserver" className={styles.stickyBook}>
           <span aria-hidden="true">→</span> Réserver une séance
         </Link>
