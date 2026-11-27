@@ -79,3 +79,17 @@ html[data-motion="paused"] *::before,
 html[data-motion="paused"] *::after {
   animation-play-state: paused !important;
 }
+
+/* Fondu court à chaque changement de page : chaque route monte un nouveau <main> */
+main {
+  animation: page-in 200ms ease-out;
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+}
+
+/* Animations en pause : sans cette ligne, la page resterait invisible */
+html[data-motion="paused"] main {
+  animation: none;
+}
