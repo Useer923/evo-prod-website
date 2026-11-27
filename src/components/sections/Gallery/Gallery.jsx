@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import Masonry from 'react-masonry-css'
 import { motion, AnimatePresence } from 'framer-motion'
 import photos from '../../../data/photos.json'
-import Reveal from '../../ui/Reveal'
 import styles from './Gallery.module.css'
 
 const CATEGORIES = ['Tous', 'Portraits', 'Groupes', 'Contenu']
@@ -13,11 +12,21 @@ const BREAKPOINTS = {
   640: 1
 }
 
+// « Tous » répartit chaque catégorie régulièrement sur toute la grille (les 9 groupes ne sont
+// pas tous en haut) ; ordre fixe plutôt qu'aléatoire, pour que la grille ne change pas à chaque visite
+const MIXED = CATEGORIES.slice(1)
+  .flatMap(c => {
+    const list = photos.filter(p => p.category === c)
+    return list.map((p, i) => ({ p, at: (i + 0.5) / list.length }))
+  })
+  .sort((a, b) => a.at - b.at)
+  .map(x => x.p)
+
 function Gallery() {
   const [activeFilter, setActiveFilter] = useState('Tous')
   const [index, setIndex] = useState(null)
 
-  const list = activeFilter === 'Tous' ? photos : photos.filter(p => p.category === activeFilter)
+  const list = activeFilter === 'Tous' ? MIXED : photos.filter(p => p.category === activeFilter)
 
   const current = index === null ? null : list[index]
 
@@ -39,23 +48,26 @@ function Gallery() {
   return (
     <section className={styles.section}>
 
-      <Reveal className={styles.header}>
-        <p className={styles.eyebrow}>Portfolio</p>
-        <h1 className={styles.title}>Le portfolio</h1>
-        <div className={styles.divider} />
-      </Reveal>
+      <div className={styles.header}>
+        <div>
+          <p className={styles.label}>Portfolio</p>
+          <h1 className={styles.title}>Le <span className={styles.gold}>portfolio.</span></h1>
+        </div>
 
-      <div className={styles.filters} role="group" aria-label="Filtrer les photos">
-        {CATEGORIES.map(cat => (
-          <button
-            key={cat}
-            onClick={() => setActiveFilter(cat)}
-            aria-pressed={activeFilter === cat}
-            className={`${styles.filter} ${activeFilter === cat ? styles.filterActive : ''}`}
-          >
-            {cat}
-          </button>
-        ))}
+        {/* Pastilles qui passent à la ligne : rien ne dépasse sur téléphone */}
+        <div className={styles.filters} role="group" aria-label="Filtrer les photos">
+          {CATEGORIES.map(cat => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveFilter(cat)}
+              aria-pressed={activeFilter === cat}
+              className={`${styles.filter} ${activeFilter === cat ? styles.filterActive : ''}`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
       <Masonry
@@ -64,7 +76,7 @@ function Gallery() {
         columnClassName={styles.column}
       >
         {list.map((photo, i) => (
-          <Reveal key={photo.id} delay={(i % 3) * 0.08}>
+          <div key={photo.id}>
             <button className={styles.item} onClick={() => setIndex(i)} aria-label={`Agrandir : ${photo.title}`}>
               <img
                 src={photo.src}
@@ -80,7 +92,7 @@ function Gallery() {
                 <span className={styles.itemCategory}>{photo.category}</span>
               </span>
             </button>
-          </Reveal>
+          </div>
         ))}
       </Masonry>
 

@@ -1,69 +1,87 @@
 .section {
-  padding: var(--space-xl) var(--space-lg);
-  max-width: 1200px;
+  padding: var(--space-md) var(--space-lg) var(--space-xl);
+  max-width: 1440px;
   margin: 0 auto;
 }
 
-/* ── Header ── */
+/* ── En-tête façon « Selected work » : titre à gauche, filtres à droite ── */
 .header {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--space-lg);
+  align-items: end;
   margin-bottom: var(--space-lg);
 }
 
-.eyebrow {
-  font-family: var(--font-display);
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.25em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-gold);
-  margin-bottom: var(--space-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--color-gold);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  color: var(--color-text);
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
-.divider {
-  width: 60px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-  margin: var(--space-sm) auto 0;
+/* Dégradé or réservé aux grands titres (chapitre 07) */
+.gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* ── Filtres ── */
+/* ── Filtres en pastilles ── */
 .filters {
   display: flex;
-  justify-content: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-xs);
 }
 
 .filter {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  padding: 0.5rem 1.5rem;
-  border: 1px solid transparent;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
   transition:
     color var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast),
+    background var(--transition-fast);
 }
 
 .filter:hover {
-  color: var(--color-gold);
+  color: var(--color-text);
+  border-color: var(--color-gold-muted);
 }
 
-.filterActive {
-  color: var(--color-gold);
-  border-color: var(--color-gold-muted);
+.filterActive,
+.filterActive:hover {
+  color: var(--color-bg);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
 }
 
 /* ── Masonry Grid ── */
@@ -94,13 +112,13 @@
   width: 100%;
   height: auto;
   display: block;
-  transition: transform 1.2s var(--ease-out), filter 1.2s var(--ease-out);
+  transition: transform 250ms var(--ease-out), filter 250ms var(--ease-out);
   filter: brightness(0.92);
 }
 
 .item:hover .img,
 .item:focus-visible .img {
-  transform: scale(1.04);
+  transform: scale(1.02);
   filter: brightness(1.02);
 }
 
@@ -209,15 +227,16 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: var(--space-lg) var(--space-sm);
+    padding: var(--space-sm) var(--space-sm) var(--space-lg);
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
   }
 
   .filters {
-    gap: var(--space-xs);
-  }
-
-  .filter {
-    padding: 0.5rem 0.9rem;
+    justify-content: flex-start;
   }
 
   .arrow {
