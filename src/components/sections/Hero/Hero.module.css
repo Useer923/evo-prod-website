@@ -210,48 +210,6 @@
   color: var(--color-text-muted);
 }
 
-.band {
-  overflow: hidden;
-  margin-top: var(--space-lg);
-  padding: 1.125rem 0;
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.bandTrack {
-  display: flex;
-  width: max-content;
-  animation: band 160s linear infinite; /* 20 mots par moitié : même vitesse qu'avant */
-}
-
-.band:hover .bandTrack {
-  animation-play-state: paused;
-}
-
-/* Marge à droite plutôt que gap : les deux moitiés font la même largeur, la boucle ne saute pas */
-.bandTrack span {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  margin-right: 2.5rem;
-}
-
-.bandTrack span::after {
-  content: "✦";
-  color: var(--color-gold);
-  font-size: 0.875rem;
-  margin-left: 2.5rem;
-  vertical-align: middle;
-}
-
-@keyframes band {
-  to { transform: translateX(-50%); }
-}
-
 @media (max-width: 900px) {
   .hero {
     padding-top: 6rem;
