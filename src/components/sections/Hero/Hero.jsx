@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom'
 import Pill from '../../ui/Pill'
 import styles from './Hero.module.css'
 
-const SECTORS = ['Portraits', 'Familles', 'Événements', 'Clips', 'Artisans']
+// Tirés des offres visibles de prestations.json (mode et food masqués)
+const SECTORS = ['Portraits', 'Duos', 'Familles', 'Groupes', 'Événements', 'Clips', 'Artisans', 'Prestataires', 'Studio', 'Extérieur']
+// Chaque moitié de la bande doit être plus large que l'écran, sinon un vide apparaît : 2 tours par moitié, 4 en tout
+const BAND = Array(4).fill(SECTORS).flat()
 
 function Hero() {
   const [color, setColor] = useState(false)
@@ -56,7 +59,7 @@ function Hero() {
       {/* Bande qui défile (choix de l'utilisateur) ; la copie est cachée aux lecteurs d'écran */}
       <div className={styles.band}>
         <div className={styles.bandTrack}>
-          {[...SECTORS, ...SECTORS].map((s, i) => (
+          {BAND.map((s, i) => (
             <span key={i} aria-hidden={i >= SECTORS.length || undefined}>{s}</span>
           ))}
         </div>

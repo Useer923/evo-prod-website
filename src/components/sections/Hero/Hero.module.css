@@ -155,7 +155,7 @@
 
 .band {
   overflow: hidden;
-  margin-top: var(--space-md);
+  margin-top: var(--space-lg);
   padding: 1.125rem 0;
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
@@ -165,7 +165,7 @@
 .bandTrack {
   display: flex;
   width: max-content;
-  animation: band 40s linear infinite;
+  animation: band 160s linear infinite; /* 20 mots par moitié : même vitesse qu'avant */
 }
 
 .band:hover .bandTrack {
