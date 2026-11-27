@@ -11,6 +11,7 @@ function FavStrip() {
   return (
     <section className={styles.section} aria-labelledby="selection-title">
       <div className={styles.header}>
+        <p className={styles.label}>Le portfolio</p>
         <h2 id="selection-title" className={styles.title}>
           La <span className={styles.gold}>sélection</span>
         </h2>

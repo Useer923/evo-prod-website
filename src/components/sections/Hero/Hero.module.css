@@ -165,6 +165,7 @@
 
 .prices li {
   border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border); /* referme le premier écran avant « La sélection » */
 }
 
 .prices li + li .price {
@@ -239,5 +240,10 @@
   .prices li + li .price {
     border-left: 0;
     padding-left: 0;
+  }
+
+  /* Empilées : un seul trait entre deux cartes */
+  .prices li:not(:last-child) {
+    border-bottom: 0;
   }
 }
