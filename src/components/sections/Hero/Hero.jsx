@@ -1,18 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import data from '../../../data/prestations.json'
 import Pill from '../../ui/Pill'
-import Price from '../../ui/Price'
 import styles from './Hero.module.css'
-
-const byId = id => data.prestations.find(p => p.id === id)
-
-// Les 3 prix du premier écran viennent de prestations.json : ils suivent la grille sans retouche ici
-const PRICES = [
-  { n: '01', title: 'Séance portrait', price: byId('portrait').price, detail: byId('portrait').duration },
-  { n: '02', title: 'Duo, famille, groupe', price: byId('groupe').price, detail: byId('groupe').duration },
-  { n: '03', title: 'Événement', price: byId('evenement').price },
-]
 
 const SECTORS = ['Portraits', 'Familles', 'Événements', 'Clips', 'Artisans']
 
@@ -45,7 +34,9 @@ function Hero() {
 
         <figure className={styles.visual}>
           <img
-            src="/photos/38_dsc01222.jpg"
+            src="/photos/38_dsc01222.webp"
+            srcSet="/photos/38_dsc01222-640.webp 640w, /photos/38_dsc01222.webp 1100w"
+            sizes="(max-width: 900px) 100vw, 40vw"
             alt="Portrait en studio, regard à travers les doigts sous un halo de lumière"
             width="1100"
             height="1600"
@@ -61,19 +52,6 @@ function Hero() {
           </figcaption>
         </figure>
       </div>
-
-      <ul className={styles.prices}>
-        {PRICES.map(p => (
-          <li key={p.n}>
-            <Link to="/reserver" className={styles.price}>
-              <small>{p.n}</small>
-              <strong>{p.title}</strong>
-              <Price value={p.price} className={styles.priceValue} />
-              {p.detail && <span>{p.detail}</span>}
-            </Link>
-          </li>
-        ))}
-      </ul>
 
       {/* Bande qui défile (choix de l'utilisateur) ; la copie est cachée aux lecteurs d'écran */}
       <div className={styles.band}>
