@@ -41,10 +41,9 @@
       "price": "Sur devis",
       "quote": true,
       "includes": [
-        "Un rendez-vous pour préparer le déroulé",
-        "Reportage photo sur place, durée selon votre programme",
-        "40 photos retouchées au minimum",
-        "Livraison sous 3 semaines"
+        "Un échange pour comprendre votre événement et vos attentes",
+        "Reportage photo sur place, adapté à votre programme",
+        "Nombre de photos et délai de livraison fixés dans le devis"
       ],
       "category": "Événements",
       "audience": "particuliers"
@@ -60,11 +59,9 @@
       "category": "Clips",
       "includes": [
         "Un rendez-vous pour écrire le scénario et le découpage",
-        "3 h de tournage, en studio ou en extérieur",
-        "Montage, étalonnage et mixage du son",
-        "Un clip jusqu'à 4 min, en 4K",
-        "Une version verticale pour les réseaux",
-        "Livraison sous 3 semaines"
+        "À partir de 3 h de tournage, sur le lieu de votre choix",
+        "Montage et étalonnage",
+        "Durée du clip, formats et délai fixés dans le devis"
       ]
     },
     {
@@ -115,11 +112,9 @@
       "category": "Contenu",
       "includes": [
         "Un échange pour cerner votre activité et vos clients",
-        "2 h de shooting sur votre lieu de travail",
-        "15 photos retouchées : portrait, gestes du métier, lieu",
-        "Une vidéo courte de présentation",
+        "Photos et vidéos sur le lieu de votre choix : portrait, gestes du métier, lieu",
         "Droits d'utilisation commerciale inclus",
-        "Livraison sous 10 jours"
+        "Nombre de photos, de vidéos et délai fixés dans le devis"
       ]
     }
   ],
