@@ -22,19 +22,17 @@ function Hero() {
     <section className={styles.hero}>
       <div className={styles.grid}>
         <div className={styles.content}>
-          <p className={styles.label}><span>Photographe et vidéaste · <span className={styles.nowrap}>Hauts-de-Seine (92)</span></span></p>
+          <p className={styles.label}><span>Studio · Extérieur · Événements</span></p>
 
           <h1 className={styles.title}>
-            Saisir<br />l'invisible,<br />
-            <span className={styles.titleGold}>sculpter la lumière.</span>
+            Photographe<br />et vidéaste<br />
+            <span className={styles.titleGold}>dans le 92.</span>
           </h1>
+
+          <p className={styles.subtitle}>Saisir l'invisible, sculpter la lumière.</p>
 
           {/* La signature ne s'écrit jamais en capitales */}
           <p className={styles.tagline}>L'art de figer ce qui compte</p>
-
-          <p className={styles.lead}>
-            Portraits en studio ou en extérieur, familles, événements, clips et images pour les artisans.
-          </p>
 
           <div className={styles.actions}>
             <Pill to="/reserver">Réserver une séance</Pill>
