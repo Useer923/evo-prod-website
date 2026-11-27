@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useReducedMotion } from 'framer-motion'
 import data from '../../../data/prestations.json'
 import photos from '../../../data/photos.json'
-import Reveal from '../../ui/Reveal'
+import Price from '../../ui/Price'
 import styles from './Prestations.module.css'
 
 // Tant que la page SumUp Bookings n'existe pas (bookingUrl vide), les boutons mènent au formulaire de contact
@@ -24,13 +24,8 @@ function BookButton({ prestation }) {
 
 const slidesFor = category => photos.filter(ph => ph.category === category)
 
-const AUDIENCES = [
-  { id: 'particuliers', title: 'Particuliers' },
-  { id: 'professionnels', title: 'Professionnels et marques' },
-]
-
-// Fondu enchaîné toutes les 4 s, en pause au survol / focus, désactivé si mouvement réduit
-function Card({ p, i }) {
+// Fondu enchaîné toutes les 4 s, en pause au survol, désactivé si mouvement réduit
+function Card({ p }) {
   const slides = slidesFor(p.category)
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -46,16 +41,11 @@ function Card({ p, i }) {
   }, [paused, reduce, slides.length])
 
   return (
-    <Reveal className={styles.card} delay={0.1 * i}>
+    <article className={styles.card}>
       <div
         className={styles.visual}
-        tabIndex={0}
-        role="group"
-        aria-label={`Détail : ${p.title}`}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
       >
         <div className={styles.slides}>
           {/* Pas encore de photo pour cette catégorie : l'emblème en attendant */}
@@ -71,20 +61,23 @@ function Card({ p, i }) {
             />
           ))}
         </div>
-        <div className={styles.details}>
-          <p className={styles.detailsTitle}>Ce qui est inclus</p>
+        <span className={styles.tag}>{[p.media, p.duration].filter(Boolean).join(' · ')}</span>
+      </div>
+      <div className={styles.body}>
+        <div className={styles.head}>
+          <h3 className={styles.cardTitle}>{p.title}</h3>
+          <Price value={p.price} />
+        </div>
+        {/* Détail repliable, visible au clic ou au doigt (pas seulement au survol) */}
+        <details className={styles.details}>
+          <summary>Ce qui est inclus</summary>
           <ul className={styles.includes}>
             {p.includes.map(item => <li key={item}>{item}</li>)}
           </ul>
-        </div>
-      </div>
-      <div className={styles.body}>
-        <h3 className={styles.cardTitle}>{p.title}</h3>
-        <p className={styles.duration}>{p.duration}</p>
-        <p className={styles.price}>{p.price}</p>
+        </details>
         <BookButton prestation={p} />
       </div>
-    </Reveal>
+    </article>
   )
 }
 
@@ -92,35 +85,34 @@ function Prestations() {
   return (
     <section className={styles.section}>
 
-      <Reveal className={styles.header}>
-        <p className={styles.eyebrow}>Réserver</p>
-        <h1 className={styles.title}>Choisissez votre séance</h1>
-        <div className={styles.divider} />
-        <p className={styles.subtitle}>
-          Particuliers ou professionnels, choisissez votre formule. Les prestations sur devis sont préparées avec vous.
-        </p>
-      </Reveal>
-
-      {AUDIENCES.map(a => (
-        <div key={a.id} className={styles.group}>
-          <h2 className={styles.groupTitle}>{a.title}</h2>
-          <div className={styles.grid}>
-            {data.prestations.filter(p => p.audience === a.id).map((p, i) => (
-              <Card key={p.id} p={p} i={i} />
-            ))}
-          </div>
+      <div className={styles.header}>
+        <div>
+          <p className={styles.label}>Réserver</p>
+          <h1 className={styles.title}>Choisissez<br /><span className={styles.gold}>votre séance.</span></h1>
         </div>
-      ))}
+        <p className={styles.subtitle}>
+          Photo ou vidéo, pour vous ou pour votre activité : choisissez votre formule. Les prestations sur devis sont préparées avec vous.
+        </p>
+      </div>
 
-      <Reveal className={styles.options}>
-        <h2 className={styles.optionsTitle}>Options</h2>
-        <p className={styles.optionsText}>À ajouter à n'importe quelle formule.</p>
+      {/* Une seule liste : photo comme vidéo, chaque formule est ouverte à tous */}
+      <div className={styles.grid}>
+        {data.prestations.filter(p => !p.hidden).map(p => (
+          <Card key={p.id} p={p} />
+        ))}
+      </div>
+
+      <div className={styles.options}>
+        <div>
+          <h2 className={styles.optionsTitle}><span className={styles.gold}>Options</span></h2>
+          <p className={styles.optionsText}>À ajouter à une séance photo. Pour les prestations sur devis, les options sont prévues dans le devis.</p>
+        </div>
         <ul className={styles.optionsList}>
           {data.options.map(o => (
             <li key={o.label}><span>{o.label}</span><span className={styles.optionPrice}>{o.price}</span></li>
           ))}
         </ul>
-      </Reveal>
+      </div>
 
       {data.bookingUrl && (
         <p className={styles.note}>

@@ -185,30 +185,26 @@
   background: var(--color-surface);
 }
 
-.price small {
+.price > small {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--color-text-muted);
 }
 
-.price strong {
+.price > strong {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.25rem;
   text-transform: uppercase;
 }
 
-.price em {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.125rem;
-  font-style: normal;
-  color: var(--color-gold);
-  white-space: nowrap;
+.priceValue {
+  grid-row: span 2;
+  align-self: center;
 }
 
-.price span {
-  grid-column: 2 / 4;
+.price > span:not(.priceValue) {
+  grid-column: 2;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }

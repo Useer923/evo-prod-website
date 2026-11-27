@@ -2,20 +2,19 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import data from '../../../data/prestations.json'
 import Pill from '../../ui/Pill'
+import Price from '../../ui/Price'
 import styles from './Hero.module.css'
 
 const byId = id => data.prestations.find(p => p.id === id)
-const euros = p => Number(p.price.match(/\d+/)[0])
-const proMin = Math.min(...data.prestations.filter(p => p.audience === 'professionnels').map(euros))
 
 // Les 3 prix du premier écran viennent de prestations.json : ils suivent la grille sans retouche ici
 const PRICES = [
   { n: '01', title: 'Séance portrait', price: byId('portrait').price, detail: byId('portrait').duration },
-  { n: '02', title: 'Duo, famille, groupe', price: byId('groupe').price, detail: byId('groupe').includes[0] },
-  { n: '03', title: 'Pros et marques', price: `dès ${proMin} €`, detail: 'Sur devis, droits commerciaux inclus' },
+  { n: '02', title: 'Duo, famille, groupe', price: byId('groupe').price, detail: byId('groupe').duration },
+  { n: '03', title: 'Événement', price: byId('evenement').price },
 ]
 
-const SECTORS = ['Portraits', 'Familles', 'Événements', 'Clips', 'Marques', 'Restaurants', 'Artisans']
+const SECTORS = ['Portraits', 'Familles', 'Événements', 'Clips', 'Artisans']
 
 function Hero() {
   const [color, setColor] = useState(false)
@@ -35,7 +34,7 @@ function Hero() {
           <p className={styles.tagline}>L'art de figer ce qui compte</p>
 
           <p className={styles.lead}>
-            Portraits en studio, familles, événements et images pour les marques, restaurants et artisans.
+            Portraits en studio ou en extérieur, familles, événements, clips et images pour les artisans.
           </p>
 
           <div className={styles.actions}>
@@ -69,8 +68,8 @@ function Hero() {
             <Link to="/reserver" className={styles.price}>
               <small>{p.n}</small>
               <strong>{p.title}</strong>
-              <em>{p.price}</em>
-              <span>{p.detail}</span>
+              <Price value={p.price} className={styles.priceValue} />
+              {p.detail && <span>{p.detail}</span>}
             </Link>
           </li>
         ))}
