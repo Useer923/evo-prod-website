@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .env.prod
+
+# Toute variante de .env (dépôt public)
+.env
+.env.*
+!.env.example
