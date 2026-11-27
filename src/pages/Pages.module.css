@@ -63,29 +63,49 @@
   }
 }
 
-/* ── Mentions légales ── */
+/* ── Mentions légales : même grille éditoriale que les autres pages ── */
 .legal {
-  max-width: 760px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 var(--space-md) var(--space-lg);
+  padding: var(--space-md) var(--space-lg) var(--space-xl);
   line-height: 1.7;
   color: var(--color-text-muted);
 }
 
+.legalHeader {
+  margin-bottom: var(--space-lg);
+}
+
 .legal h1 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-3xl);
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   color: var(--color-text);
-  margin-bottom: var(--space-md);
+}
+
+/* Une rangée par rubrique : titre à gauche, texte à droite */
+.legal section {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: var(--space-lg);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .legal h2 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.125rem;
-  color: var(--color-gold);
-  margin: var(--space-md) 0 var(--space-xs);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.legal section div {
+  max-width: 65ch;
 }
 
 .legal p + p {
@@ -98,14 +118,34 @@
   text-underline-offset: 3px;
 }
 
+@media (max-width: 900px) {
+  .legal {
+    padding: var(--space-sm) var(--space-sm) var(--space-lg);
+  }
+
+  .legal section {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+}
+
 .eyebrow {
-  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.25em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-gold);
-  margin-bottom: var(--space-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--color-gold);
 }
 
 /* Repère visible des champs à remplir avant la mise en ligne */
