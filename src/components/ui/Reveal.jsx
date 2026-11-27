@@ -1,19 +1,7 @@
-import { motion } from 'framer-motion'
-
-// Apparition douce au défilement ; désactivée si l'utilisateur réduit les animations (MotionConfig)
-function Reveal({ children, delay = 0, y = 24, as = 'div', ...props }) {
-  const Tag = motion[as]
-  return (
-    <Tag
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...props}
-    >
-      {children}
-    </Tag>
-  )
+// Plus d'apparition au défilement (astuce ui-tips « défilement natif ») : simple conteneur, gardé pour ne pas toucher les pages
+// eslint-disable-next-line no-unused-vars
+function Reveal({ children, delay, y, as: Tag = 'div', ...props }) {
+  return <Tag {...props}>{children}</Tag>
 }
 
 export default Reveal

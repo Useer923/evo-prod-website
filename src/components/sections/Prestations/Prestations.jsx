@@ -1,6 +1,4 @@
-import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { useReducedMotion } from 'framer-motion'
 import data from '../../../data/prestations.json'
 import photos from '../../../data/photos.json'
 import Reveal from '../../ui/Reveal'
@@ -16,7 +14,7 @@ function BookButton({ prestation }) {
     )
   }
   return (
-    <Link to="/contact" className={styles.buttonGhost}>
+    <Link to="/contact" className={styles.button}>
       {prestation.quote ? 'Demander un devis' : 'Demander une date'}
     </Link>
   )
@@ -29,18 +27,9 @@ const AUDIENCES = [
   { id: 'professionnels', title: 'Professionnels et marques' },
 ]
 
-// Fondu enchaîné toutes les 4 s, en pause au survol / focus, désactivé si mouvement réduit
+// Une seule photo par carte : pas de défilement automatique (astuce ui-tips)
 function Card({ p, i }) {
-  const slides = slidesFor(p.category)
-  const [current, setCurrent] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const reduce = useReducedMotion()
-
-  useEffect(() => {
-    if (paused || reduce || slides.length < 2) return
-    const t = setInterval(() => setCurrent(n => (n + 1) % slides.length), 4000)
-    return () => clearInterval(t)
-  }, [paused, reduce, slides.length])
+  const slides = slidesFor(p.category).slice(0, 1)
 
   return (
     <Reveal className={styles.card} delay={0.1 * i}>
@@ -49,22 +38,18 @@ function Card({ p, i }) {
         tabIndex={0}
         role="group"
         aria-label={`Détail : ${p.title}`}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
       >
         <div className={styles.slides}>
           {/* Pas encore de photo pour cette catégorie : l'emblème en attendant */}
           {slides.length === 0 && <img src="/brand/embleme.png" alt="" className={styles.placeholder} />}
-          {slides.map((ph, k) => (
+          {slides.map(ph => (
             <img
               key={ph.id}
               src={ph.src}
               alt=""
               loading="lazy"
               decoding="async"
-              className={`${styles.img} ${k === current ? styles.imgOn : ''}`}
+              className={`${styles.img} ${styles.imgOn}`}
             />
           ))}
         </div>

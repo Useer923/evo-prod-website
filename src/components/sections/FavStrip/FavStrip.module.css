@@ -1,18 +1,12 @@
 .strip {
-  overflow: hidden;
+  overflow-x: auto;
   padding: var(--space-lg) 0;
 }
 
 .track {
   display: flex;
   width: max-content;
-  animation: marquee 70s linear infinite;
-}
-
-/* Pause au survol et au clavier */
-.strip:hover .track,
-.strip:focus-within .track {
-  animation-play-state: paused;
+  padding-inline: var(--space-lg);
 }
 
 /* Marge à droite plutôt que gap : les deux moitiés font la même largeur, la boucle ne saute pas */
@@ -36,9 +30,6 @@
   filter: none;
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
 
 .more {
   text-align: center;
@@ -59,11 +50,6 @@
 
 .more a:hover {
   color: var(--color-gold-light);
-}
-
-/* Sans animation : on laisse faire défiler à la main */
-@media (prefers-reduced-motion: reduce) {
-  .strip { overflow-x: auto; }
 }
 
 @media (max-width: 768px) {
