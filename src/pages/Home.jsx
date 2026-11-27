@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Hero from '../components/sections/Hero/Hero'
 import About from '../components/sections/About/About'
 import FavStrip from '../components/sections/FavStrip/FavStrip'
-import Reveal from '../components/ui/Reveal'
+import Pill from '../components/ui/Pill'
 import styles from './Pages.module.css'
 
 function Home() {
@@ -12,10 +12,17 @@ function Home() {
       <Hero />
       <FavStrip />
       <About />
-      <Reveal className={styles.cta}>
-        <p className={styles.ctaQuote}>Votre prochaine image commence par une date.</p>
-        <Link to="/reserver" className={styles.ctaButton}>Réserver une séance</Link>
-      </Reveal>
+      <section className={styles.cta} aria-labelledby="cta-title">
+        <div className={styles.ctaInner}>
+          <h2 id="cta-title" className={styles.ctaTitle}>
+            Votre prochaine image<br /><span className={styles.ctaGold}>commence par une date.</span>
+          </h2>
+          <div className={styles.ctaActions}>
+            <Pill to="/reserver">Réserver une séance</Pill>
+            <Link to="/contact" className={styles.ctaLink}>Ou décrire votre projet →</Link>
+          </div>
+        </div>
+      </section>
     </main>
   )
 }

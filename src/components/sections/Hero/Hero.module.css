@@ -1,120 +1,288 @@
+/* Direction D (2026-11-27) : structure éditoriale inspirée de miguelrecio.es, charte EVO PROD */
 .hero {
-  position: relative;
-  min-height: 100svh;
+  padding-top: 7rem;
+}
+
+.grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
+  grid-template-columns: 7fr 4fr;
   gap: var(--space-lg);
+  align-items: start;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 8rem var(--space-lg) var(--space-lg);
+  padding: 0 var(--space-lg);
 }
 
 .content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-md);
 }
 
-.eyebrow {
-  font-family: var(--font-display);
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.25em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-text-muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--color-gold);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: var(--text-hero);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   color: var(--color-text);
+  margin: 1.25rem 0;
 }
 
 /* Dégradé or réservé aux grands titres (chapitre 07) */
 .titleGold {
   background: var(--gradient-gold);
-  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* La signature ne s'écrit jamais en capitales */
 .tagline {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(1.1rem, 1.6vw, 1.375rem);
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
   color: var(--color-gold-light);
+  margin-bottom: 1.25rem;
+}
+
+.lead {
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.5;
+  max-width: 35rem;
+  color: rgba(248, 248, 246, 0.85);
+  margin-bottom: 1.5rem;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-xs);
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
 }
 
-.cta,
-.ctaGhost {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  letter-spacing: 0.15em;
+.link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 1rem 2rem;
-  transition: background var(--transition-base), color var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
-}
-
-.cta {
-  background: var(--color-gold);
-  color: var(--color-bg);
-}
-
-.cta:hover {
-  background: var(--color-gold-light);
-  transform: translateY(-2px);
-}
-
-.ctaGhost {
-  border: 1px solid var(--color-border);
   color: var(--color-text);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.375rem;
+  transition: color var(--transition-fast);
 }
 
-.ctaGhost:hover {
-  border-color: var(--color-gold-muted);
+.link:hover {
   color: var(--color-gold-light);
 }
 
 .visual {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 2px;
-  box-shadow: 0 40px 120px -40px rgba(201, 164, 92, 0.25);
+  margin: 0;
 }
 
 .visual img {
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 30rem;
   object-fit: cover;
   object-position: 50% 20%;
+  transition: filter 250ms ease-out;
+}
+
+.bw {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.fig {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.toggle {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.toggle button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  padding: 0 0 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.toggle button[aria-pressed="true"] {
+  color: var(--color-gold);
+  border-bottom-color: var(--color-gold);
+}
+
+.toggle button:hover {
+  color: var(--color-text);
+}
+
+.prices {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1440px;
+  margin: var(--space-md) auto 0;
+  padding: 0 var(--space-lg);
+}
+
+.prices li {
+  border-top: 1px solid var(--color-border);
+}
+
+.prices li + li .price {
+  border-left: 1px solid var(--color-border);
+  padding-left: 1.5rem;
+}
+
+.price {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  align-items: baseline;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+  transition: background var(--transition-fast);
+}
+
+.price:hover {
+  background: var(--color-surface);
+}
+
+.price small {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.price strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.price em {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  font-style: normal;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.price span {
+  grid-column: 2 / 4;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.band {
+  overflow: hidden;
+  margin-top: var(--space-md);
+  padding: 1.125rem 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bandTrack {
+  display: flex;
+  width: max-content;
+  animation: band 40s linear infinite;
+}
+
+.band:hover .bandTrack {
+  animation-play-state: paused;
+}
+
+/* Marge à droite plutôt que gap : les deux moitiés font la même largeur, la boucle ne saute pas */
+.bandTrack span {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  margin-right: 2.5rem;
+}
+
+.bandTrack span::after {
+  content: "✦";
+  color: var(--color-gold);
+  font-size: 0.875rem;
+  margin-left: 2.5rem;
+  vertical-align: middle;
+}
+
+@keyframes band {
+  to { transform: translateX(-50%); }
 }
 
 @media (max-width: 900px) {
   .hero {
+    padding-top: 6rem;
+  }
+
+  .grid {
     grid-template-columns: 1fr;
     gap: var(--space-md);
-    padding: 6.5rem var(--space-sm) var(--space-md);
+    padding: 0 var(--space-sm);
   }
 
   .visual {
     order: -1;
+  }
+
+  .visual img {
     aspect-ratio: auto;
-    height: 48svh; /* garde le titre visible sans défiler sur téléphone */
+    height: 44svh; /* garde le titre visible sans trop défiler sur téléphone */
+    max-height: none;
+  }
+
+  .prices {
+    grid-template-columns: 1fr;
+    padding: 0 var(--space-sm);
+  }
+
+  .prices li + li .price {
+    border-left: 0;
+    padding-left: 0;
   }
 }

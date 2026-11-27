@@ -5,38 +5,62 @@
 }
 
 /* Bande pleine largeur sur une photo assombrie */
+/* Dégradé vers le noir plutôt qu'un voile uniforme (design-tips : texte sur une photo) */
 .cta {
-  padding: var(--space-xl) var(--space-md);
-  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
   background:
-    linear-gradient(rgba(11, 11, 11, 0.78), rgba(11, 11, 11, 0.9)),
+    linear-gradient(90deg, rgba(11, 11, 11, 0.95) 35%, rgba(11, 11, 11, 0.55)),
     url('/photos/68_dsc02904.jpg') center 30% / cover;
 }
 
-.ctaQuote {
+.ctaInner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.ctaTitle {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  color: var(--color-gold-light);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   margin-bottom: var(--space-md);
 }
 
-.ctaButton {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-bg);
-  background: var(--color-gold);
-  padding: 1rem 2.25rem;
-  transition: background var(--transition-base), transform var(--transition-base);
+/* Dégradé or réservé aux grands titres (chapitre 07) */
+.ctaGold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.ctaButton:hover {
-  background: var(--color-gold-light);
-  transform: translateY(-2px);
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.ctaLink {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.375rem;
+  transition: color var(--transition-fast);
+}
+
+.ctaLink:hover {
+  color: var(--color-gold-light);
+}
+
+@media (max-width: 900px) {
+  .cta {
+    padding: var(--space-lg) var(--space-sm);
+  }
 }
 
 /* ── Mentions légales ── */

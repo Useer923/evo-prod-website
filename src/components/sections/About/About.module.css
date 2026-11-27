@@ -4,91 +4,79 @@
   border-block: 1px solid var(--color-border);
 }
 
+/* Façon « What I do » : grand titre à gauche, texte et lignes à droite */
 .section {
-  padding: var(--space-xl) var(--space-lg);
-  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-lg);
+  max-width: 1440px;
   margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
 }
 
-/* ── Header ── */
-.header {
-  text-align: center;
-  margin-bottom: var(--space-lg);
+.aside {
+  align-self: start;
 }
 
-.eyebrow {
-  font-family: var(--font-display);
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.25em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-gold);
-  margin-bottom: var(--space-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--color-gold);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  color: var(--color-text);
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
-.divider {
-  width: 60px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-  margin: var(--space-sm) auto 0;
+/* Dégradé or réservé aux grands titres (chapitre 07) */
+.gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* ── Contenu ── */
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-/* ── Statement ── */
 .statement {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  max-width: 700px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.statement p {
   font-family: var(--font-display);
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
   font-weight: 300;
-  line-height: 1.7;
-  color: var(--color-text);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
 }
 
-/* ── Piliers ── */
 .pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-md);
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .pillar {
-  padding: var(--space-md);
-  border: 1px solid var(--color-border);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  transition: border-color var(--transition-base);
-}
-
-.pillar:hover {
-  border-color: var(--color-gold-muted);
+  display: grid;
+  grid-template-columns: 3rem 1fr 1.3fr;
+  gap: var(--space-sm);
+  align-items: baseline;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .pillarNumber {
-  font-family: var(--font-body);
   font-size: var(--text-sm);
   letter-spacing: 0.2em;
   color: var(--color-gold);
@@ -96,24 +84,29 @@
 
 .pillarTitle {
   font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--color-text);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 .pillarText {
-  font-family: var(--font-body);
-  font-size: var(--text-base);
   color: var(--color-text-muted);
   line-height: 1.6;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .section {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
     padding: var(--space-lg) var(--space-sm);
   }
 
-  .pillars {
-    grid-template-columns: 1fr;
+  .pillar {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .pillarText {
+    grid-column: 2;
   }
 }

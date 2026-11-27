@@ -1,6 +1,32 @@
+.section {
+  padding: var(--space-xl) 0 var(--space-lg);
+}
+
+.header {
+  max-width: 1440px;
+  margin: 0 auto var(--space-md);
+  padding: 0 var(--space-lg);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* Dégradé or réservé aux grands titres (chapitre 07) */
+.gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .strip {
   overflow: hidden;
-  padding: var(--space-lg) 0;
 }
 
 .track {
@@ -19,20 +45,19 @@
 .item {
   display: block;
   margin-right: 12px;
-  overflow: hidden;
 }
 
 .item img {
+  display: block;
   height: 380px;
   width: auto;
   object-fit: cover;
   filter: saturate(0.9);
-  transition: transform 1s var(--ease-out), filter var(--transition-slow);
+  transition: filter var(--transition-fast);
 }
 
 .item:hover img,
 .item:focus-visible img {
-  transform: scale(1.04);
   filter: none;
 }
 
@@ -41,24 +66,9 @@
 }
 
 .more {
-  text-align: center;
+  display: flex;
+  justify-content: center;
   margin-top: var(--space-md);
-}
-
-.more a {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-  border-bottom: 1px solid var(--color-gold-muted);
-  padding-bottom: 0.35rem;
-  transition: color var(--transition-fast);
-}
-
-.more a:hover {
-  color: var(--color-gold-light);
 }
 
 /* Sans animation : on laisse faire défiler à la main */
@@ -66,6 +76,14 @@
   .strip { overflow-x: auto; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .section {
+    padding-top: var(--space-lg);
+  }
+
+  .header {
+    padding: 0 var(--space-sm);
+  }
+
   .item img { height: 260px; }
 }
