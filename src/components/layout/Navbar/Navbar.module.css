@@ -91,7 +91,7 @@
   display: none;
   max-height: 0;
   overflow: hidden;
-  transition: max-height var(--transition-slow);
+  transition: max-height 180ms var(--ease-out);
   background: transparent;
   backdrop-filter: blur(12px);
 }

@@ -121,6 +121,13 @@
   opacity: 1;
 }
 
+/* Pas de survol sur téléphone : titre toujours visible */
+@media (hover: none) {
+  .itemOverlay {
+    opacity: 1;
+  }
+}
+
 .itemTitle {
   font-family: var(--font-display);
   font-size: var(--text-lg);
