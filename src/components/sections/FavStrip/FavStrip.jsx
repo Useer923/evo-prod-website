@@ -8,13 +8,22 @@ const FAVS = photos.filter(p => p.fav)
 function FavStrip() {
   return (
     <section className={styles.strip} aria-label="Photos à la une">
-      {/* Rangée qui défile à la main seulement (astuce ui-tips : rien ne bouge seul) */}
+      {/* Liste doublée pour un défilement sans fin ; la copie est cachée aux lecteurs d'écran */}
       <div className={styles.track}>
-        {FAVS.map(p => (
-          <Link key={p.id} to="/portfolio" className={styles.item}>
-            <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
-          </Link>
-        ))}
+        {[...FAVS, ...FAVS].map((p, i) => {
+          const copy = i >= FAVS.length
+          return (
+            <Link
+              key={i}
+              to="/portfolio"
+              className={styles.item}
+              tabIndex={copy ? -1 : undefined}
+              aria-hidden={copy || undefined}
+            >
+              <img src={p.src} alt={copy ? '' : p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+            </Link>
+          )
+        })}
       </div>
       <div className={styles.more}>
         <Link to="/portfolio">Voir tout le portfolio</Link>

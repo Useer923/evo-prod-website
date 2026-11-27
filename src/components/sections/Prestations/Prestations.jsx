@@ -1,4 +1,6 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useReducedMotion } from 'framer-motion'
 import data from '../../../data/prestations.json'
 import photos from '../../../data/photos.json'
 import Reveal from '../../ui/Reveal'
@@ -27,9 +29,18 @@ const AUDIENCES = [
   { id: 'professionnels', title: 'Professionnels et marques' },
 ]
 
-// Une seule photo par carte : pas de défilement automatique (astuce ui-tips)
+// Fondu enchaîné toutes les 4 s, en pause au survol / focus, désactivé si mouvement réduit
 function Card({ p, i }) {
-  const slides = slidesFor(p.category).slice(0, 1)
+  const slides = slidesFor(p.category)
+  const [current, setCurrent] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduce = useReducedMotion()
+
+  useEffect(() => {
+    if (paused || reduce || slides.length < 2) return
+    const t = setInterval(() => setCurrent(n => (n + 1) % slides.length), 4000)
+    return () => clearInterval(t)
+  }, [paused, reduce, slides.length])
 
   return (
     <Reveal className={styles.card} delay={0.1 * i}>
@@ -38,18 +49,22 @@ function Card({ p, i }) {
         tabIndex={0}
         role="group"
         aria-label={`Détail : ${p.title}`}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
       >
         <div className={styles.slides}>
           {/* Pas encore de photo pour cette catégorie : l'emblème en attendant */}
           {slides.length === 0 && <img src="/brand/embleme.png" alt="" className={styles.placeholder} />}
-          {slides.map(ph => (
+          {slides.map((ph, k) => (
             <img
               key={ph.id}
               src={ph.src}
               alt=""
               loading="lazy"
               decoding="async"
-              className={`${styles.img} ${styles.imgOn}`}
+              className={`${styles.img} ${k === current ? styles.imgOn : ''}`}
             />
           ))}
         </div>
