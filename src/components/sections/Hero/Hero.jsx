@@ -24,7 +24,7 @@ function Hero() {
     <section className={styles.hero}>
       <div className={styles.grid}>
         <div className={styles.content}>
-          <p className={styles.label}>Photographe et vidéaste · <span className={styles.nowrap}>Hauts-de-Seine (92)</span></p>
+          <p className={styles.label}><span>Photographe et vidéaste · <span className={styles.nowrap}>Hauts-de-Seine (92)</span></span></p>
 
           <h1 className={styles.title}>
             Saisir<br />l'invisible,<br />

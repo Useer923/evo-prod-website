@@ -38,7 +38,10 @@ function Card({ p, i }) {
 
   useEffect(() => {
     if (paused || reduce || slides.length < 2) return
-    const t = setInterval(() => setCurrent(n => (n + 1) % slides.length), 4000)
+    // En pause aussi quand le visiteur a cliqué « Mettre en pause les animations » (pied de page)
+    const t = setInterval(() => {
+      if (document.documentElement.dataset.motion !== 'paused') setCurrent(n => (n + 1) % slides.length)
+    }, 4000)
     return () => clearInterval(t)
   }, [paused, reduce, slides.length])
 

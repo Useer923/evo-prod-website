@@ -8,9 +8,9 @@
   background: transparent;
   border-bottom: 1px solid transparent;
   transition:
-    background var(--transition-slow),
-    border-color var(--transition-slow),
-    padding var(--transition-slow);
+    background 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    padding 200ms var(--ease-out);
 }
 
 .scrolled {
@@ -21,8 +21,9 @@
   padding: var(--space-xs) var(--space-lg);
 }
 
+/* Même largeur que les sections de la direction D */
 .nav {
-  max-width: 1200px;
+  max-width: calc(1440px - 2 * var(--space-lg));
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -34,27 +35,62 @@
   height: auto;
 }
 
-/* ── Desktop links ── */
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* ── Liens ordinateur ── */
 .links {
   display: flex;
   gap: var(--space-md);
 }
 
 .links a {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--color-text-muted);
   transition: color var(--transition-fast);
 }
 
 .links a:hover {
-  color: var(--color-gold);
+  color: var(--color-text);
 }
 
+/* Page en cours : texte blanc et petit carré or, comme les étiquettes de section */
 .active {
-  color: var(--color-gold) !important;
+  color: var(--color-text) !important;
+}
+
+.links .active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--color-gold);
+}
+
+.book {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: var(--color-gold);
+  border-radius: 999px;
+  padding: 0.625rem 1.25rem;
+  transition: background var(--transition-fast);
+}
+
+.book:hover,
+.bookActive {
+  background: var(--color-gold-light);
 }
 
 /* ── Hamburger ── */
@@ -71,7 +107,7 @@
   width: 24px;
   height: 1px;
   background: var(--color-gold);
-  transition: transform var(--transition-base), opacity var(--transition-base);
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
 .bar1Open {
@@ -92,8 +128,6 @@
   max-height: 0;
   overflow: hidden;
   transition: max-height 180ms var(--ease-out);
-  background: transparent;
-  backdrop-filter: blur(12px);
 }
 
 .mobileMenuOpen {
@@ -103,35 +137,40 @@
 .mobileLinks {
   display: flex;
   flex-direction: column;
-  padding: var(--space-md) var(--space-lg);
-  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  gap: var(--space-sm);
 }
 
 .mobileLinks a {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 300;
-  letter-spacing: 0.1em;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--color-text-muted);
   text-transform: uppercase;
   transition: color var(--transition-fast);
 }
 
-.mobileLinks a:hover {
-  color: var(--color-gold);
+.mobileLinks a:hover,
+.mobileLinks .active {
+  color: var(--color-text);
+}
+
+/* ── Barre de réservation (téléphone seulement) ── */
+.stickyBook {
+  display: none;
 }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
-  .header {
-    padding: var(--space-sm) var(--space-sm);
-  }
-
+  .header,
   .scrolled {
-    padding: var(--space-sm) var(--space-sm);
+    padding: var(--space-sm);
   }
 
-  .links {
+  .links,
+  .book {
     display: none;
   }
 
@@ -143,4 +182,25 @@
     display: block;
   }
 
+  .stickyBook {
+    position: fixed;
+    left: var(--space-sm);
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+    color: var(--color-bg);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  }
 }

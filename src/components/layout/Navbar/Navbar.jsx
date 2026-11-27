@@ -1,11 +1,15 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import { LINKS } from '../../../data/links'
 import { useState, useEffect } from 'react'
 import styles from './Navbar.module.css'
 
+// « Réserver » devient le bouton d'action ; les autres liens restent du texte
+const NAV = LINKS.filter(l => l.to !== '/reserver')
+
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
@@ -17,42 +21,56 @@ function Navbar() {
   const linkClass = ({ isActive }) => isActive ? styles.active : ''
 
   return (
-    <header className={`${styles.header} ${scrolled || menuOpen ? styles.scrolled : ''}`}>
-      <nav className={styles.nav} aria-label="Navigation principale">
+    <>
+      <header className={`${styles.header} ${scrolled || menuOpen ? styles.scrolled : ''}`}>
+        <nav className={styles.nav} aria-label="Navigation principale">
 
-        <NavLink to="/" className={styles.logo}>
-          <img src="/brand/logo-principal-or.png" alt="EVO PROD, accueil" width="640" height="225" />
-        </NavLink>
+          <NavLink to="/" className={styles.logo}>
+            <img src="/brand/logo-principal-or.png" alt="EVO PROD, accueil" width="640" height="225" />
+          </NavLink>
 
-        <ul className={styles.links}>
-          {LINKS.map(l => (
-            <li key={l.to}><NavLink to={l.to} end className={linkClass}>{l.label}</NavLink></li>
-          ))}
-        </ul>
+          <div className={styles.right}>
+            <ul className={styles.links}>
+              {NAV.map(l => (
+                <li key={l.to}><NavLink to={l.to} end className={linkClass}>{l.label}</NavLink></li>
+              ))}
+            </ul>
 
-        <button
-          className={styles.hamburger}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-          aria-expanded={menuOpen}
-          aria-controls="menu-mobile"
-        >
-          <span className={`${styles.bar} ${menuOpen ? styles.bar1Open : ''}`} />
-          <span className={`${styles.bar} ${menuOpen ? styles.bar2Open : ''}`} />
-          <span className={`${styles.bar} ${menuOpen ? styles.bar3Open : ''}`} />
-        </button>
+            <NavLink to="/reserver" className={({ isActive }) => `${styles.book} ${isActive ? styles.bookActive : ''}`}>
+              Réserver
+            </NavLink>
 
-      </nav>
+            <button
+              className={styles.hamburger}
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-expanded={menuOpen}
+              aria-controls="menu-mobile"
+            >
+              <span className={`${styles.bar} ${menuOpen ? styles.bar1Open : ''}`} />
+              <span className={`${styles.bar} ${menuOpen ? styles.bar2Open : ''}`} />
+              <span className={`${styles.bar} ${menuOpen ? styles.bar3Open : ''}`} />
+            </button>
+          </div>
 
-      <div id="menu-mobile" className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
-        <ul className={styles.mobileLinks}>
-          {LINKS.map(l => (
-            <li key={l.to}><NavLink to={l.to} end className={linkClass} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>{l.label}</NavLink></li>
-          ))}
-        </ul>
-      </div>
+        </nav>
 
-    </header>
+        <div id="menu-mobile" className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
+          <ul className={styles.mobileLinks}>
+            {LINKS.map(l => (
+              <li key={l.to}><NavLink to={l.to} end className={linkClass} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>{l.label}</NavLink></li>
+            ))}
+          </ul>
+        </div>
+      </header>
+
+      {/* Barre fixe en bas sur téléphone, sauf sur la page Réserver elle-même */}
+      {pathname !== '/reserver' && (
+        <Link to="/reserver" className={styles.stickyBook}>
+          <span aria-hidden="true">→</span> Réserver une séance
+        </Link>
+      )}
+    </>
   )
 }
 
