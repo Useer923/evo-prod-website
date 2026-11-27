@@ -2,24 +2,22 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import data from '../../../data/prestations.json'
 import Pill from '../../ui/Pill'
+import Price from '../../ui/Price'
 import styles from './Hero.module.css'
+
+const byId = id => data.prestations.find(p => p.id === id)
+
+// Les 3 prix du premier écran viennent de prestations.json : ils suivent la grille sans retouche ici
+const PRICES = [
+  { n: '01', title: 'Séance portrait', price: byId('portrait').price, detail: byId('portrait').duration },
+  { n: '02', title: 'Duo, famille, groupe', price: byId('groupe').price, detail: byId('groupe').duration },
+  { n: '03', title: 'Événement', price: byId('evenement').price },
+]
 
 // Tirés des offres visibles de prestations.json (mode et food masqués)
 const SECTORS = ['Portraits', 'Duos', 'Familles', 'Groupes', 'Événements', 'Clips', 'Artisans', 'Prestataires', 'Studio', 'Extérieur']
 // Chaque moitié de la bande doit être plus large que l'écran, sinon un vide apparaît : 2 tours par moitié, 4 en tout
 const BAND = Array(4).fill(SECTORS).flat()
-
-// Prix tirés de prestations.json, en une ligne discrète (la rangée de cartes chargeait trop l'accueil)
-const byId = id => data.prestations.find(p => p.id === id)
-const from = id => {
-  const n = String(byId(id).price).match(/\d+/)
-  return n ? `dès ${n[0]} €` : byId(id).price.toLowerCase()
-}
-const PRICES = [
-  ['Portrait', from('portrait')],
-  ['Duo, famille, groupe', from('groupe')],
-  ['Événement', from('evenement')],
-]
 
 function Hero() {
   const [color, setColor] = useState(false)
@@ -67,14 +65,20 @@ function Hero() {
             </span>
           </figcaption>
         </figure>
-
-        {/* Sous la photo sur ordinateur, sous les boutons sur téléphone */}
-        <Link to="/reserver" className={styles.prices}>
-          {PRICES.map(([name, price]) => (
-            <span key={name}>{name} <strong>{price}</strong></span>
-          ))}
-        </Link>
       </div>
+
+      <ul className={styles.prices}>
+        {PRICES.map(p => (
+          <li key={p.n}>
+            <Link to="/reserver" className={styles.price}>
+              <small>{p.n}</small>
+              <strong>{p.title}</strong>
+              <Price value={p.price} className={styles.priceValue} />
+              {p.detail && <span>{p.detail}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
 
       {/* Bande qui défile (choix de l'utilisateur) ; la copie est cachée aux lecteurs d'écran */}
       <div className={styles.band}>

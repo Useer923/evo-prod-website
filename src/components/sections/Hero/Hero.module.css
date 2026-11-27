@@ -14,7 +14,6 @@
 }
 
 .content {
-  grid-row: span 2; /* la photo et les prix se partagent la 2e colonne */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -86,31 +85,6 @@
   gap: var(--space-sm) var(--space-md);
 }
 
-.prices {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-top: calc(var(--space-lg) * -1 + var(--space-sm)); /* rapproche les prix de la photo malgré l'écart de la grille */
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  transition: color var(--transition-fast);
-}
-
-.prices span {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
-.prices strong {
-  font-weight: 600;
-  color: var(--color-gold);
-}
-
-.prices:hover {
-  color: var(--color-text);
-}
-
 .link {
   font-size: 0.75rem;
   font-weight: 500;
@@ -180,6 +154,62 @@
   color: var(--color-text);
 }
 
+.prices {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1440px;
+  margin: var(--space-md) auto 0;
+  padding: 0 var(--space-lg);
+}
+
+.prices li {
+  border-top: 1px solid var(--color-border);
+}
+
+.prices li + li .price {
+  border-left: 1px solid var(--color-border);
+  padding-left: 1.5rem;
+}
+
+.price {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  align-items: baseline;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+  transition: background var(--transition-fast);
+}
+
+.price:hover {
+  background: var(--color-surface);
+}
+
+.price > small {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.price > strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.priceValue {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.price > span:not(.priceValue) {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .band {
   overflow: hidden;
   margin-top: var(--space-lg);
@@ -237,17 +267,19 @@
     order: -1;
   }
 
-  .content {
-    grid-row: auto;
-  }
-
-  .prices {
-    margin-top: 0;
-  }
-
   .visual img {
     aspect-ratio: auto;
     height: 44svh; /* garde le titre visible sans trop défiler sur téléphone */
     max-height: none;
+  }
+
+  .prices {
+    grid-template-columns: 1fr;
+    padding: 0 var(--space-sm);
+  }
+
+  .prices li + li .price {
+    border-left: 0;
+    padding-left: 0;
   }
 }
