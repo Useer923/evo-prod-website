@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import photos from '../../../data/photos.json'
 import Pill from '../../ui/Pill'
+import { srcSet } from '../../../utils/srcSet'
 import styles from './FavStrip.module.css'
 
 // Les favoris sont marqués « fav » dans photos.json (copies dans photos/favoris/)
@@ -28,7 +29,7 @@ function FavStrip() {
                 tabIndex={copy ? -1 : undefined}
                 aria-hidden={copy || undefined}
               >
-                <img src={p.src} alt={copy ? '' : p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+                <img src={p.src} srcSet={srcSet(p.src, p.width)} sizes="260px" alt={copy ? '' : p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
               </Link>
             )
           })}

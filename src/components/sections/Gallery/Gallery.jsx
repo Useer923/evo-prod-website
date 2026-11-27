@@ -6,6 +6,8 @@ import styles from './Gallery.module.css'
 
 const CATEGORIES = ['Tous', 'Portraits', 'Groupes', 'Événements', 'Contenu']
 
+import { srcSet } from '../../../utils/srcSet'
+
 const BREAKPOINTS = {
   default: 3,
   1024: 2,
@@ -80,6 +82,8 @@ function Gallery() {
             <button className={styles.item} onClick={() => setIndex(i)} aria-label={`Agrandir : ${photo.title}`}>
               <img
                 src={photo.src}
+                srcSet={srcSet(photo.src, photo.width)}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}

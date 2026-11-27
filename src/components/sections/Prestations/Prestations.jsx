@@ -4,6 +4,7 @@ import { useReducedMotion } from 'framer-motion'
 import data from '../../../data/prestations.json'
 import photos from '../../../data/photos.json'
 import Price from '../../ui/Price'
+import { srcSet } from '../../../utils/srcSet'
 import styles from './Prestations.module.css'
 
 // Tant que la page SumUp Bookings n'existe pas (bookingUrl vide), les boutons mènent au formulaire de contact
@@ -54,6 +55,8 @@ function Card({ p }) {
             <img
               key={ph.id}
               src={ph.src}
+              srcSet={srcSet(ph.src, ph.width)}
+              sizes="(max-width: 900px) 90vw, 30vw"
               alt=""
               loading="lazy"
               decoding="async"

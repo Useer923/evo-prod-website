@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "src": "/photos/01_dsc01582.jpg",
+    "src": "/photos/01_dsc01582.webp",
     "width": 1600,
     "height": 1066,
     "category": "Groupes",
@@ -10,7 +10,7 @@
   },
   {
     "id": 2,
-    "src": "/photos/02_dsc01594.jpg",
+    "src": "/photos/02_dsc01594.webp",
     "width": 1600,
     "height": 1304,
     "category": "Groupes",
@@ -19,7 +19,7 @@
   },
   {
     "id": 5,
-    "src": "/photos/05_dsc01629-edit.jpg",
+    "src": "/photos/05_dsc01629-edit.webp",
     "width": 1340,
     "height": 1600,
     "category": "Groupes",
@@ -29,7 +29,7 @@
   },
   {
     "id": 6,
-    "src": "/photos/06_dsc01644.jpg",
+    "src": "/photos/06_dsc01644.webp",
     "width": 1066,
     "height": 1600,
     "category": "Groupes",
@@ -38,7 +38,7 @@
   },
   {
     "id": 7,
-    "src": "/photos/07_dsc01649.jpg",
+    "src": "/photos/07_dsc01649.webp",
     "width": 1066,
     "height": 1600,
     "category": "Groupes",
@@ -47,7 +47,7 @@
   },
   {
     "id": 9,
-    "src": "/photos/09_dsc01749.jpg",
+    "src": "/photos/09_dsc01749.webp",
     "width": 1066,
     "height": 1600,
     "category": "Groupes",
@@ -56,7 +56,7 @@
   },
   {
     "id": 10,
-    "src": "/photos/10_dsc01819.jpg",
+    "src": "/photos/10_dsc01819.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -65,7 +65,7 @@
   },
   {
     "id": 11,
-    "src": "/photos/11_insta-1.jpg",
+    "src": "/photos/11_insta-1.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -74,7 +74,7 @@
   },
   {
     "id": 13,
-    "src": "/photos/13_dsc08368.jpg",
+    "src": "/photos/13_dsc08368.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -84,7 +84,7 @@
   },
   {
     "id": 15,
-    "src": "/photos/15_dsc08410.jpg",
+    "src": "/photos/15_dsc08410.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -93,7 +93,7 @@
   },
   {
     "id": 16,
-    "src": "/photos/16_dsc08579.jpg",
+    "src": "/photos/16_dsc08579.webp",
     "width": 1107,
     "height": 1600,
     "category": "Portraits",
@@ -102,7 +102,7 @@
   },
   {
     "id": 17,
-    "src": "/photos/17_dsc08611.jpg",
+    "src": "/photos/17_dsc08611.webp",
     "width": 1002,
     "height": 1600,
     "category": "Portraits",
@@ -112,7 +112,7 @@
   },
   {
     "id": 18,
-    "src": "/photos/18_dsc08667.jpg",
+    "src": "/photos/18_dsc08667.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -121,7 +121,7 @@
   },
   {
     "id": 19,
-    "src": "/photos/19_dsc08675.jpg",
+    "src": "/photos/19_dsc08675.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -130,7 +130,7 @@
   },
   {
     "id": 32,
-    "src": "/photos/32_dsc00939.jpg",
+    "src": "/photos/32_dsc00939.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -139,7 +139,7 @@
   },
   {
     "id": 33,
-    "src": "/photos/33_dsc01045.jpg",
+    "src": "/photos/33_dsc01045.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -148,7 +148,7 @@
   },
   {
     "id": 35,
-    "src": "/photos/35_dsc01054.jpg",
+    "src": "/photos/35_dsc01054.webp",
     "width": 1066,
     "height": 1600,
     "category": "Contenu",
@@ -157,7 +157,7 @@
   },
   {
     "id": 36,
-    "src": "/photos/36_dsc01057.jpg",
+    "src": "/photos/36_dsc01057.webp",
     "width": 1066,
     "height": 1600,
     "category": "Contenu",
@@ -166,7 +166,7 @@
   },
   {
     "id": 37,
-    "src": "/photos/37_dsc01072.jpg",
+    "src": "/photos/37_dsc01072.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -175,7 +175,7 @@
   },
   {
     "id": 38,
-    "src": "/photos/38_dsc01222.jpg",
+    "src": "/photos/38_dsc01222.webp",
     "width": 1100,
     "height": 1600,
     "category": "Portraits",
@@ -184,7 +184,7 @@
   },
   {
     "id": 40,
-    "src": "/photos/40_dsc01369.jpg",
+    "src": "/photos/40_dsc01369.webp",
     "width": 1066,
     "height": 1600,
     "category": "Groupes",
@@ -193,7 +193,7 @@
   },
   {
     "id": 41,
-    "src": "/photos/41_dsc01423.jpg",
+    "src": "/photos/41_dsc01423.webp",
     "width": 1066,
     "height": 1600,
     "category": "Groupes",
@@ -202,7 +202,7 @@
   },
   {
     "id": 44,
-    "src": "/photos/44_dsc01446.jpg",
+    "src": "/photos/44_dsc01446.webp",
     "width": 1066,
     "height": 1600,
     "category": "Groupes",
@@ -212,7 +212,7 @@
   },
   {
     "id": 47,
-    "src": "/photos/47_dsc01494.jpg",
+    "src": "/photos/47_dsc01494.webp",
     "width": 1185,
     "height": 1600,
     "category": "Contenu",
@@ -222,7 +222,7 @@
   },
   {
     "id": 48,
-    "src": "/photos/48_dsc01522.jpg",
+    "src": "/photos/48_dsc01522.webp",
     "width": 971,
     "height": 1600,
     "category": "Portraits",
@@ -231,7 +231,7 @@
   },
   {
     "id": 49,
-    "src": "/photos/49_dsc02681.jpg",
+    "src": "/photos/49_dsc02681.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -240,7 +240,7 @@
   },
   {
     "id": 51,
-    "src": "/photos/51_dsc02684.jpg",
+    "src": "/photos/51_dsc02684.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -249,7 +249,7 @@
   },
   {
     "id": 53,
-    "src": "/photos/53_dsc02692.jpg",
+    "src": "/photos/53_dsc02692.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -258,7 +258,7 @@
   },
   {
     "id": 54,
-    "src": "/photos/54_dsc02695.jpg",
+    "src": "/photos/54_dsc02695.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -267,7 +267,7 @@
   },
   {
     "id": 55,
-    "src": "/photos/55_dsc02714.jpg",
+    "src": "/photos/55_dsc02714.webp",
     "width": 1140,
     "height": 1600,
     "category": "Portraits",
@@ -277,7 +277,7 @@
   },
   {
     "id": 60,
-    "src": "/photos/60_dsc02761.jpg",
+    "src": "/photos/60_dsc02761.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -287,7 +287,7 @@
   },
   {
     "id": 61,
-    "src": "/photos/61_dsc02771.jpg",
+    "src": "/photos/61_dsc02771.webp",
     "width": 1049,
     "height": 1600,
     "category": "Portraits",
@@ -296,7 +296,7 @@
   },
   {
     "id": 63,
-    "src": "/photos/63_dsc02778.jpg",
+    "src": "/photos/63_dsc02778.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -305,7 +305,7 @@
   },
   {
     "id": 64,
-    "src": "/photos/64_dsc02780.jpg",
+    "src": "/photos/64_dsc02780.webp",
     "width": 1069,
     "height": 1600,
     "category": "Portraits",
@@ -314,7 +314,7 @@
   },
   {
     "id": 66,
-    "src": "/photos/66_dsc02787-b.jpg",
+    "src": "/photos/66_dsc02787-b.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -323,7 +323,7 @@
   },
   {
     "id": 67,
-    "src": "/photos/67_dsc02889.jpg",
+    "src": "/photos/67_dsc02889.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -332,7 +332,7 @@
   },
   {
     "id": 68,
-    "src": "/photos/68_dsc02904.jpg",
+    "src": "/photos/68_dsc02904.webp",
     "width": 1066,
     "height": 1600,
     "category": "Portraits",
@@ -342,7 +342,7 @@
   },
   {
     "id": 69,
-    "src": "/photos/69_img5606.jpg",
+    "src": "/photos/69_img5606.webp",
     "width": 1066,
     "height": 1600,
     "category": "Événements",
@@ -351,7 +351,7 @@
   },
   {
     "id": 70,
-    "src": "/photos/70_img5609.jpg",
+    "src": "/photos/70_img5609.webp",
     "width": 1600,
     "height": 1066,
     "category": "Événements",
@@ -360,7 +360,7 @@
   },
   {
     "id": 71,
-    "src": "/photos/71_img5659.jpg",
+    "src": "/photos/71_img5659.webp",
     "width": 1066,
     "height": 1600,
     "category": "Événements",
@@ -369,7 +369,7 @@
   },
   {
     "id": 72,
-    "src": "/photos/72_img6452.jpg",
+    "src": "/photos/72_img6452.webp",
     "width": 1066,
     "height": 1600,
     "category": "Événements",
@@ -378,7 +378,7 @@
   },
   {
     "id": 73,
-    "src": "/photos/73_img6751.jpg",
+    "src": "/photos/73_img6751.webp",
     "width": 1066,
     "height": 1600,
     "category": "Événements",
@@ -387,7 +387,7 @@
   },
   {
     "id": 74,
-    "src": "/photos/74_img6862.jpg",
+    "src": "/photos/74_img6862.webp",
     "width": 1066,
     "height": 1600,
     "category": "Événements",
@@ -396,7 +396,7 @@
   },
   {
     "id": 75,
-    "src": "/photos/75_img7203.jpg",
+    "src": "/photos/75_img7203.webp",
     "width": 980,
     "height": 1600,
     "category": "Événements",
