@@ -22,7 +22,7 @@ function MentionsLegales() {
               EVO PROD, <Todo>prénom et nom</Todo>, <Todo>statut, par exemple entrepreneur individuel</Todo>.<br />
               SIRET : <Todo>numéro SIRET</Todo><br />
               Adresse : <Todo>adresse postale</Todo><br />
-              Contact : <a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a>
+              Contact : <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>
             </p>
             <p>Directeur de la publication : <Todo>prénom et nom</Todo>.</p>
           </div>
@@ -45,7 +45,7 @@ function MentionsLegales() {
             <p>
               Les personnes photographiées ont donné leur accord pour la diffusion de leur image.
               Pour demander le retrait d'une photo, écrivez à{' '}
-              <a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a>.
+              <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>.
             </p>
           </div>
         </section>
@@ -68,7 +68,7 @@ function MentionsLegales() {
             </p>
             <p>
               Vous pouvez accéder à vos données, les corriger, les supprimer ou vous opposer à leur
-              utilisation en écrivant à <a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a>.
+              utilisation en écrivant à <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>.
               Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).
             </p>
           </div>

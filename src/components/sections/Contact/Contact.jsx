@@ -94,7 +94,7 @@ function Contact() {
           )}
           {status === 'error' && (
             <p className={styles.error} role="alert">
-              {"L'envoi n'a pas fonctionné. Écrivez-moi à contact@evoproduction.fr ou sur Instagram."}
+              {"L'envoi n'a pas fonctionné. Écrivez-moi à contact@evoproductions.fr ou sur Instagram."}
             </p>
           )}
         </form>
@@ -102,7 +102,7 @@ function Contact() {
         <dl className={styles.social}>
           <div>
             <dt>Email</dt>
-            <dd><a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a></dd>
+            <dd><a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a></dd>
           </div>
           <div>
             <dt>Instagram</dt>

@@ -24,7 +24,7 @@ function Footer() {
         <dl className={styles.info}>
           <div>
             <dt>Email</dt>
-            <dd><a href="mailto:contact@evoproduction.fr">contact@evoproduction.fr</a></dd>
+            <dd><a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a></dd>
             <dd className={styles.note}>Réponse sous 48 h</dd>
           </div>
           <div>
