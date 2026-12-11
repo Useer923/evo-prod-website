@@ -147,8 +147,8 @@ function Cgv() {
               possible. Toute utilisation commerciale demande mon accord écrit.
             </p>
             <p>
-              Je n'utilise vos photos pour mon portfolio, mon site ou mes réseaux qu'avec votre accord, demandé à la
-              réservation par une case facultative. Vous pouvez le retirer à tout moment.
+              Je n'utilise vos photos pour mon portfolio, mon site ou mes réseaux qu'avec votre accord, que je vous
+              demande par écrit le jour de la séance. Vous pouvez le retirer à tout moment.
             </p>
             <p>
               Pour photographier un mineur, l'accord écrit d'un parent ou du représentant légal est nécessaire, et
