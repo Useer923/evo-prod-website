@@ -1,9 +1,5 @@
+import Todo from '../components/ui/Todo'
 import styles from './Pages.module.css'
-
-// Champs à remplir avant la mise en ligne (chercher « À compléter » dans le projet)
-function Todo({ children }) {
-  return <mark className={styles.todo}>[À compléter : {children}]</mark>
-}
 
 function MentionsLegales() {
   return (
@@ -62,9 +58,13 @@ function MentionsLegales() {
               Les échanges sont conservés 3 ans au plus après le dernier contact, puis supprimés.
             </p>
             <p>
-              La réservation et le paiement en ligne sont gérés par SumUp, qui traite vos données de
-              paiement selon sa propre politique de confidentialité. EVO PROD n'a jamais accès à vos
-              coordonnées bancaires.
+              La réservation en ligne est gérée par Cal.com, qui héberge vos nom, e-mail et réponses
+              aux États-Unis, dans le cadre de l'accord de protection des données entre l'Union européenne
+              et les États-Unis. Le calendrier ne se charge que si vous cliquez sur « Choisir un créneau ».
+            </p>
+            <p>
+              Le paiement de l'acompte est géré par SumUp, qui traite vos données de paiement selon sa
+              propre politique de confidentialité. EVO PROD n'a jamais accès à vos coordonnées bancaires.
             </p>
             <p>
               Vous pouvez accéder à vos données, les corriger, les supprimer ou vous opposer à leur

@@ -112,6 +112,24 @@
   margin-top: var(--space-xs);
 }
 
+.legal ul {
+  margin-top: 1em;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.legal li + li {
+  margin-top: 0.5em;
+}
+
+/* Modèle de formulaire de rétractation : mis à part du texte */
+.legal blockquote {
+  margin-top: 1em;
+  padding: 1em 1.25em;
+  border-left: 2px solid var(--color-gold);
+  background: var(--color-surface);
+}
+
 .legal a {
   color: var(--color-gold-light);
   text-decoration: underline;

@@ -46,6 +46,7 @@ function Footer() {
       <div className={styles.bottom}>
         <p>© {new Date().getFullYear()} EVO PROD</p>
         <Link to="/mentions-legales">Mentions légales et confidentialité</Link>
+        <Link to="/cgv">Conditions générales de vente</Link>
         <button type="button" className={styles.motion} aria-pressed={paused} onClick={toggleMotion}>
           {paused ? 'Relancer les animations' : 'Mettre en pause les animations'}
         </button>

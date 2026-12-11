@@ -8,6 +8,7 @@ import Portfolio from './pages/Portfolio'
 import Reserver from './pages/Reserver'
 import ContactPage from './pages/ContactPage'
 import MentionsLegales from './pages/MentionsLegales'
+import Cgv from './pages/Cgv'
 
 // BrowserRouter ne remonte pas en haut de page tout seul au changement de route
 function ScrollToTop() {
@@ -28,6 +29,7 @@ function App() {
           <Route path="/reserver" element={<Reserver />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/mentions-legales" element={<MentionsLegales />} />
+          <Route path="/cgv" element={<Cgv />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Footer />
