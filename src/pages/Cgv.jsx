@@ -40,7 +40,7 @@ function Cgv() {
             </p>
             <p>
               Les options (photos supplémentaires, livraison express, vidéo courte) se commandent pendant ou après la
-              séance, au prix affiché le jour de la commande. Une séance en extérieur peut entraîner un supplément selon
+              séance, au prix affiché le jour de la commande. Elles se règlent le jour de la séance, avec le solde. Une séance en extérieur peut entraîner un supplément selon
               le lieu, annoncé avant la confirmation de la réservation.
             </p>
           </div>
