@@ -39,7 +39,7 @@ function Booking({ p, onClose }) {
               <a href={p.depositUrl} target="_blank" rel="noopener noreferrer" className={styles.button}>
                 Régler l'acompte de {p.deposit}
               </a>
-              <p className={styles.note}>Paiement par carte sécurisé par SumUp. Le reste ({p.balance}) se règle le jour de la séance.</p>
+              <p className={styles.note}>Paiement par carte sécurisé par SumUp. Le reste ({p.balance}) se règle le jour de la séance, par carte ou en espèces.</p>
             </>
           ) : (
             <p>Je vous envoie le lien de paiement de l'acompte par email, avec la confirmation.</p>

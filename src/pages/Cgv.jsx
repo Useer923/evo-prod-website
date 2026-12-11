@@ -71,7 +71,7 @@ function Cgv() {
             </p>
             <p>
               L'acompte se règle par carte bancaire, par un lien de paiement sécurisé SumUp. Le solde se règle le jour
-              de la séance, par carte bancaire. Une facture vous est remise pour l'acompte et pour le solde.
+              de la séance, par carte bancaire ou en espèces. Une facture vous est remise pour l'acompte et pour le solde.
             </p>
           </div>
         </section>
