@@ -19,7 +19,7 @@
       "calLink": "evoprod/seance-portrait",
       "deposit": "20 €",
       "balance": "50 €",
-      "depositUrl": ""
+      "depositUrl": "https://pay.sumup.com/r/s/QZ6YYYSP"
     },
     {
       "id": "groupe",
@@ -39,7 +39,7 @@
       "calLink": "evoprod/seance-groupe",
       "deposit": "30 €",
       "balance": "69 €",
-      "depositUrl": ""
+      "depositUrl": "https://pay.sumup.com/r/s/QFEW9255"
     },
     {
       "id": "evenement",
