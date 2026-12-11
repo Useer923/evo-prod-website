@@ -106,11 +106,11 @@ function Cgv() {
             <p>En dehors du délai de rétractation :</p>
             <ul>
               <li>
-                <strong>Plus de 72 heures avant la séance</strong>, vous pouvez la reporter une fois sans frais, ou
+                <strong>Plus de 48 heures avant la séance</strong>, vous pouvez la reporter une fois sans frais, ou
                 l'annuler : l'acompte vous est alors remboursé.
               </li>
               <li>
-                <strong>Moins de 72 heures avant la séance</strong>, ou en cas d'absence, l'acompte est conservé.
+                <strong>Moins de 48 heures avant la séance</strong>, ou en cas d'absence, l'acompte est conservé.
               </li>
               <li>
                 <strong>Si j'annule</strong> (maladie, empêchement, météo défavorable pour une séance en extérieur),
