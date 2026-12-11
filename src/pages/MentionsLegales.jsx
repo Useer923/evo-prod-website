@@ -111,7 +111,7 @@ function MentionsLegales() {
           <div>
             <p>
               Ce site ne dépose aucun cookie de suivi ni de publicité. Les polices de caractères sont
-              chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.
+              hébergées sur le site lui-même.
             </p>
             <p>
               Le calendrier de réservation ne se charge que si vous cliquez sur « Choisir un créneau ». Cal.com peut

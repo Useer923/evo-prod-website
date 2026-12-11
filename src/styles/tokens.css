@@ -11,8 +11,8 @@
   --gradient-gold: linear-gradient(90deg, #8F6A33, #C9A45C, #F3D98B, #C9A45C, #8F6A33);
 
   /* ── Typographie (chapitre 08) ── */
-  --font-display: 'Montserrat', sans-serif;
-  --font-body:    'Inter', sans-serif;
+  --font-display: 'Montserrat Variable', sans-serif;
+  --font-body:    'Inter Variable', sans-serif;
 
   /* ── Échelle de texte ── */
   --text-sm:    0.875rem;
