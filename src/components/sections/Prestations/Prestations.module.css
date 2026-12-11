@@ -240,6 +240,9 @@
   border-radius: 999px;
   background: var(--color-gold);
   color: var(--color-bg);
+  width: 100%;
+  border: 0;
+  cursor: pointer;
   transition: background var(--transition-fast), transform 150ms var(--ease-out);
 }
 
@@ -315,4 +318,78 @@
   .grid > * {
     flex-basis: 100%;
   }
+}
+
+/* ── Réservation : calendrier Cal.com sous les cartes ── */
+.booking {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: 6rem;
+}
+
+.bookingHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* Action secondaire : lien souligné, pas un bouton plein */
+.bookingClose {
+  background: none;
+  border: 0;
+  padding: 0.75rem 0;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bookingClose:hover {
+  color: var(--color-text);
+}
+
+.bookingRecap {
+  margin-top: var(--space-md);
+  max-width: 36rem;
+}
+
+.bookingRecap li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar {
+  margin-top: var(--space-md);
+  width: 100%;
+  min-height: 600px;
+}
+
+.bookingDone {
+  margin-top: var(--space-md);
+  max-width: 36rem;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.bookingStep {
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Liens dans le texte : soulignés, sinon on ne les distingue pas du texte gris */
+.note a {
+  color: var(--color-text);
+  text-decoration: underline;
 }

@@ -1,6 +1,5 @@
 {
   "_note": "Tarifs valides le 2026-11-18 : 70 EUR l heure en solo, 5 EUR la photo retouchee supplementaire.",
-  "bookingUrl": "",
   "prestations": [
     {
       "id": "portrait",
@@ -16,7 +15,11 @@
         "Livraison sous 10 jours"
       ],
       "category": "Portraits",
-      "audience": "particuliers"
+      "audience": "particuliers",
+      "calLink": "",
+      "deposit": "20 €",
+      "balance": "50 €",
+      "depositUrl": ""
     },
     {
       "id": "groupe",
@@ -32,7 +35,11 @@
         "Livraison sous 10 jours"
       ],
       "category": "Groupes",
-      "audience": "particuliers"
+      "audience": "particuliers",
+      "calLink": "",
+      "deposit": "30 €",
+      "balance": "69 €",
+      "depositUrl": ""
     },
     {
       "id": "evenement",

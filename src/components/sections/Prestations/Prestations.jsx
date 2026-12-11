@@ -5,15 +5,16 @@ import data from '../../../data/prestations.json'
 import photos from '../../../data/photos.json'
 import Price from '../../ui/Price'
 import { srcSet } from '../../../utils/srcSet'
+import Booking from './Booking'
 import styles from './Prestations.module.css'
 
-// Tant que la page SumUp Bookings n'existe pas (bookingUrl vide), les boutons mènent au formulaire de contact
-function BookButton({ prestation }) {
-  if (data.bookingUrl && !prestation.quote) {
+// Sans lien Cal.com (calLink vide), le bouton mène au formulaire de contact
+function BookButton({ prestation, onBook }) {
+  if (prestation.calLink && !prestation.quote) {
     return (
-      <a href={data.bookingUrl} target="_blank" rel="noopener noreferrer" className={styles.button}>
-        Réserver et payer
-      </a>
+      <button type="button" className={styles.button} onClick={() => onBook(prestation)}>
+        Choisir un créneau
+      </button>
     )
   }
   return (
@@ -26,7 +27,7 @@ function BookButton({ prestation }) {
 const slidesFor = category => photos.filter(ph => ph.category === category)
 
 // Fondu enchaîné toutes les 4 s, en pause au survol, désactivé si mouvement réduit
-function Card({ p }) {
+function Card({ p, onBook }) {
   const slides = slidesFor(p.category)
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -80,13 +81,15 @@ function Card({ p }) {
             {p.includes.map(item => <li key={item}>{item}</li>)}
           </ul>
         </details>
-        <BookButton prestation={p} />
+        <BookButton prestation={p} onBook={onBook} />
       </div>
     </article>
   )
 }
 
 function Prestations() {
+  const [booking, setBooking] = useState(null)
+
   return (
     <section className={styles.section}>
 
@@ -103,9 +106,15 @@ function Prestations() {
       {/* Une seule liste : photo comme vidéo, chaque formule est ouverte à tous */}
       <div className={styles.grid}>
         {data.prestations.filter(p => !p.hidden).map(p => (
-          <Card key={p.id} p={p} />
+          <Card key={p.id} p={p} onBook={setBooking} />
         ))}
       </div>
+
+      {booking && <Booking key={booking.id} p={booking} onClose={() => setBooking(null)} />}
+
+      <p className={styles.note}>
+        Vous préférez écrire ? <a href="https://instagram.com/e.v.o_prod" target="_blank" rel="noopener noreferrer">Écrivez-moi sur Instagram</a>.
+      </p>
 
       <div className={styles.options}>
         <div>
@@ -118,12 +127,6 @@ function Prestations() {
           ))}
         </ul>
       </div>
-
-      {data.bookingUrl && (
-        <p className={styles.note}>
-          Paiement sécurisé par SumUp. Le solde se règle par carte le jour de la séance.
-        </p>
-      )}
 
     </section>
   )
