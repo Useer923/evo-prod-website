@@ -19,6 +19,10 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <!-- Copie du formulaire de contact pour que Netlify le détecte au build (le vrai est rendu par React) -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input name="name" /><input name="email" /><textarea name="message"></textarea><input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

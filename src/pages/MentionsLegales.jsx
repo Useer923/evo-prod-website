@@ -64,8 +64,8 @@ function MentionsLegales() {
             </p>
             <ul>
               <li>
-                <strong>Formulaire de contact</strong> : nom, e-mail et message, pour vous répondre. Le message passe
-                par le service d'envoi EmailJS. Conservés 3 ans au plus après le dernier contact.
+                <strong>Formulaire de contact</strong> : nom, e-mail et message, pour vous répondre. Le message est reçu
+                par l'hébergeur Netlify, puis transmis par e-mail. Conservés 3 ans au plus après le dernier contact.
               </li>
               <li>
                 <strong>Réservation</strong> : nom, e-mail, créneau et réponses aux questions, pour organiser la séance.
@@ -94,8 +94,7 @@ function MentionsLegales() {
               sur une obligation légale (factures) ou sur votre accord (portfolio).
             </p>
             <p>
-              Certains prestataires sont situés hors de l'Union européenne : aux États-Unis (Cal.com, Netlify) et
-              à Singapour (EmailJS). Ces transferts sont encadrés par l'accord de protection des données entre l'Union européenne
+              Certains prestataires sont situés hors de l'Union européenne : aux États-Unis (Cal.com, Netlify). Ces transferts sont encadrés par l'accord de protection des données entre l'Union européenne
               et les États-Unis, ou par les clauses types de la Commission européenne.
             </p>
             <p>

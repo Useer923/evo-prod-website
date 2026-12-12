@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import emailjs from '@emailjs/browser'
 import styles from './Contact.module.css'
 
 function Contact() {
@@ -10,12 +9,13 @@ function Contact() {
     e.preventDefault()
     setStatus('sending')
     try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      )
+      // Netlify Forms : reçu par Netlify, transmis par email (réglage dans Netlify, pas ici)
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(formRef.current)).toString(),
+      })
+      if (!res.ok) throw new Error(`Netlify Forms : ${res.status}`)
       setStatus('success')
       formRef.current.reset()
     } catch (err) {
@@ -38,27 +38,31 @@ function Contact() {
 
       <div className={styles.wrapper}>
         <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden>
+            <label>Ne pas remplir <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+          </p>
           <div className={styles.row}>
             <div className={styles.field}>
-              <label htmlFor="from_name" className={styles.label}>Nom</label>
+              <label htmlFor="name" className={styles.label}>Nom</label>
               <input
-                id="from_name"
+                id="name"
                 type="text"
                 autoComplete="name"
-                name="from_name"
+                name="name"
                 required
                 placeholder="Votre nom"
                 className={styles.input}
               />
             </div>
             <div className={styles.field}>
-              <label htmlFor="from_email" className={styles.label}>Email</label>
+              <label htmlFor="email" className={styles.label}>Email</label>
               <input
-                id="from_email"
+                id="email"
                 type="email"
                 autoComplete="email"
                 spellCheck={false}
-                name="from_email"
+                name="email"
                 required
                 placeholder="votre@email.com"
                 className={styles.input}
