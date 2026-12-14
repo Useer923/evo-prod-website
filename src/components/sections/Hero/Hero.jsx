@@ -34,7 +34,7 @@ function Hero() {
           {/* La signature ne s'écrit jamais en capitales */}
           <p className={styles.tagline}>L'art de figer ce qui compte</p>
 
-          <div className={styles.actions}>
+          <div className={styles.actions} data-hero-cta>
             <Pill to="/reserver">Réserver une séance</Pill>
             <Link to="/portfolio" className={styles.link}>Voir le portfolio →</Link>
           </div>

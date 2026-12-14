@@ -10,13 +10,19 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
+  // Faux tant que le bouton « Réserver » du premier écran (accueil) n'a pas été dépassé
+  const [pastHeroCta, setPastHeroCta] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+      const cta = document.querySelector('[data-hero-cta]')
+      setPastHeroCta(!cta || cta.getBoundingClientRect().bottom < 0)
+    }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [pathname])
 
   const burgerRef = useRef(null)
   useEffect(() => {
@@ -78,8 +84,9 @@ function Navbar() {
         </div>
       </header>
 
-      {/* Barre fixe en bas sur téléphone, sauf sur Réserver (déjà là) et Contact (elle cacherait le formulaire) */}
-      {pathname !== '/reserver' && pathname !== '/contact' && (
+      {/* Barre fixe en bas sur téléphone, sauf sur Réserver (déjà là) et Contact (elle cacherait le formulaire).
+          Sur l'accueil, elle attend que le bouton du premier écran soit passé, pour ne pas le doubler. */}
+      {pastHeroCta && pathname !== '/reserver' && pathname !== '/contact' && (
         <Link to="/reserver" className={styles.stickyBook}>
           <span aria-hidden="true">→</span> Réserver une séance
         </Link>

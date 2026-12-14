@@ -79,6 +79,18 @@ test('réservation : message si Cal.com ne charge pas', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('calendrier')
 })
 
+test('téléphone : la barre Réserver ne double pas le bouton de l’accueil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const bar = page.locator('#root > a[href="/reserver"]')
+  await expect(page.locator('[data-hero-cta]')).toBeVisible()
+  await expect(bar).toHaveCount(0)
+  await page.mouse.wheel(0, 1500)
+  await expect(bar).toBeVisible()
+  await page.goto('/portfolio')
+  await expect(bar).toBeVisible()
+})
+
 test('contact : les champs attendus par Netlify', async ({ page }) => {
   await page.goto('/contact')
   // Le formulaire affiché, puis sa copie statique (celle que Netlify lit au build)
