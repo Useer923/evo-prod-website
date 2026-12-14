@@ -9,7 +9,8 @@ function Booking({ p, onClose }) {
   const ref = useRef(null)
 
   // Le calendrier s'ouvre sous les cartes : on y amène le visiteur
-  useEffect(() => { ref.current.scrollIntoView({ block: 'start' }) }, [])
+  // À l'ouverture puis après la réservation : la page se raccourcit et laisserait le visiteur sur les Options
+  useEffect(() => { ref.current.scrollIntoView({ block: 'start' }) }, [booked])
 
   useEffect(() => {
     getCalApi({ namespace: p.id }).then(cal => {
