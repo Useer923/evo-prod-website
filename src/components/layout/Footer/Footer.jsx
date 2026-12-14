@@ -44,7 +44,8 @@ function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} EVO PROD</p>
+        {/* L'année du build peut avoir un an de retard sur celle du visiteur */}
+        <p suppressHydrationWarning>© {new Date().getFullYear()} EVO PROD</p>
         <Link to="/mentions-legales">Mentions légales et confidentialité</Link>
         <Link to="/cgv">Conditions générales de vente</Link>
         <button type="button" className={styles.motion} aria-pressed={paused} onClick={toggleMotion}>

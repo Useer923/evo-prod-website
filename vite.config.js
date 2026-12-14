@@ -9,7 +9,7 @@ function pagesHead() {
   let outDir
   return {
     name: 'pages-head',
-    apply: 'build',
+    apply: (_, env) => env.command === 'build' && !env.isSsrBuild,
     configResolved: config => { outDir = `${config.root}/${config.build.outDir}` },
     closeBundle() {
       const home = readFileSync(`${outDir}/index.html`, 'utf8')

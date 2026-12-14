@@ -113,6 +113,22 @@ test('chaque page a son titre et sa description dans le HTML brut', async ({ req
   }
 })
 
+test('chaque page a son texte dans le HTML brut, et le reprend sans erreur', async ({ page, request }) => {
+  for (const route of Object.keys(seo)) {
+    const html = await (await request.get(route)).text()
+    expect(html).toContain(`data-route="${route}"`)
+    expect(html).toContain('<h1')
+    expect(html.match(/<title>/g)).toHaveLength(1)
+  }
+  // Une adresse inconnue reçoit le HTML de l'accueil : retour à l'accueil, sans erreur
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  await page.goto('/adresse-inconnue')
+  await expect(page).toHaveURL('/')
+  await expect(page.locator('h1')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
 test('contact : les champs attendus par Netlify', async ({ page }) => {
   await page.goto('/contact')
   // Le formulaire affiché, puis sa copie statique (celle que Netlify lit au build)
