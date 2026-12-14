@@ -3,11 +3,12 @@ import Todo from '../components/ui/Todo'
 import styles from './Pages.module.css'
 
 const MAIL = <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>
+import seo from '../data/seo.json'
 
 function MentionsLegales() {
   return (
     <main id="contenu" className={styles.page}>
-      <title>Mentions légales · EVO PROD</title>
+      <title>{seo['/mentions-legales'].title}</title>
       <article className={styles.legal}>
         <header className={styles.legalHeader}>
           <p className={styles.eyebrow}>Informations</p>

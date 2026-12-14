@@ -3,10 +3,12 @@ import Todo from '../components/ui/Todo'
 import styles from './Pages.module.css'
 
 // Brouillon du 11/12/2026, à faire relire par un juriste (voir RESERVATION.md, partie rétractation)
+import seo from '../data/seo.json'
+
 function Cgv() {
   return (
     <main id="contenu" className={styles.page}>
-      <title>Conditions générales de vente · EVO PROD</title>
+      <title>{seo['/cgv'].title}</title>
       <article className={styles.legal}>
         <header className={styles.legalHeader}>
           <p className={styles.eyebrow}>Informations</p>

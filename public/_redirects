@@ -1,8 +1,8 @@
 # Pages du site : servies par l'application
-/portfolio         /index.html  200
-/reserver          /index.html  200
-/contact           /index.html  200
-/mentions-legales  /index.html  200
-/cgv               /index.html  200
+/portfolio         /portfolio.html  200
+/reserver          /reserver.html  200
+/contact           /contact.html  200
+/mentions-legales  /mentions-legales.html  200
+/cgv               /cgv.html  200
 # Tout le reste (/.env, /admin.php…) : vrai code 404, l'application renvoie vers l'accueil
 /*                 /index.html  404

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import seo from '../src/data/seo.json' with { type: 'json' }
 
 for (const route of ['/', '/portfolio', '/reserver', '/contact', '/mentions-legales', '/cgv']) {
   test(`page ${route} : titre, aucune erreur, accessibilité`, async ({ page }) => {
@@ -100,6 +101,16 @@ test('réservation : le carrousel ne charge que la photo affichée et la suivant
   // La suivante doit être chargée avant d'apparaître
   await expect(imgs).toHaveCount(3, { timeout: 6000 })
   await expect.poll(() => imgs.nth(1).evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true)
+})
+
+test('chaque page a son titre et sa description dans le HTML brut', async ({ request }) => {
+  for (const [route, { title, description }] of Object.entries(seo)) {
+    const html = await (await request.get(route)).text()
+    expect(html).toContain(`<title>${title}</title>`)
+    expect(html).toContain(`<meta name="description" content="${description}"`)
+    expect(html).toContain(`<link rel="canonical" href="https://evoproductions.fr${route}" />`)
+    expect(() => JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1])).not.toThrow()
+  }
 })
 
 test('contact : les champs attendus par Netlify', async ({ page }) => {
