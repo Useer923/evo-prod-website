@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Masonry from 'react-masonry-css'
 import { motion, AnimatePresence } from 'framer-motion'
 import photos from '../../../data/photos.json'
@@ -32,9 +32,26 @@ function Gallery() {
 
   const current = index === null ? null : list[index]
 
+  const dialogRef = useRef(null)
+  const openerRef = useRef(null)
+  const open = index !== null
+
+  // À la fermeture, le clavier revient sur la vignette ouverte
+  useEffect(() => {
+    if (!open) return
+    return () => openerRef.current?.focus()
+  }, [open])
+
   useEffect(() => {
     if (index === null) return
     const onKey = (e) => {
+      // Tab tourne entre les boutons de la visionneuse, sans sortir vers la page derrière
+      if (e.key === 'Tab') {
+        e.preventDefault()
+        const buttons = [...dialogRef.current.querySelectorAll('button')]
+        const at = buttons.indexOf(document.activeElement)
+        buttons[(at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus()
+      }
       if (e.key === 'Escape') setIndex(null)
       if (e.key === 'ArrowRight') setIndex(i => (i + 1) % list.length)
       if (e.key === 'ArrowLeft') setIndex(i => (i - 1 + list.length) % list.length)
@@ -79,7 +96,7 @@ function Gallery() {
       >
         {list.map((photo, i) => (
           <div key={photo.id}>
-            <button className={styles.item} onClick={() => setIndex(i)} aria-label={`Agrandir : ${photo.title}`}>
+            <button className={styles.item} onClick={e => { openerRef.current = e.currentTarget; setIndex(i) }} aria-label={`Agrandir : ${photo.title}`}>
               <img
                 src={photo.src}
                 srcSet={srcSet(photo.src, photo.width)}
@@ -103,6 +120,7 @@ function Gallery() {
       <AnimatePresence>
         {current && (
           <motion.div
+            ref={dialogRef}
             className={styles.lightbox}
             onClick={() => setIndex(null)}
             role="dialog"

@@ -29,7 +29,9 @@ const slidesFor = category => photos.filter(ph => ph.category === category)
 // Fondu enchaîné toutes les 4 s, en pause au survol, désactivé si mouvement réduit
 function Card({ p, onBook }) {
   const slides = slidesFor(p.category)
-  const [current, setCurrent] = useState(0)
+  // Compteur qui ne fait que monter : la photo affichée et le nombre de photos à charger en découlent
+  const [step, setStep] = useState(0)
+  const current = slides.length ? step % slides.length : 0
   const [paused, setPaused] = useState(false)
   const reduce = useReducedMotion()
 
@@ -37,7 +39,7 @@ function Card({ p, onBook }) {
     if (paused || reduce || slides.length < 2) return
     // En pause aussi quand le visiteur a cliqué « Mettre en pause les animations » (pied de page)
     const t = setInterval(() => {
-      if (document.documentElement.dataset.motion !== 'paused') setCurrent(n => (n + 1) % slides.length)
+      if (document.documentElement.dataset.motion !== 'paused') setStep(n => n + 1)
     }, 4000)
     return () => clearInterval(t)
   }, [paused, reduce, slides.length])
@@ -51,8 +53,9 @@ function Card({ p, onBook }) {
       >
         <div className={styles.slides}>
           {/* Pas encore de photo pour cette catégorie : l'emblème en attendant */}
-          {slides.length === 0 && <img src="/brand/embleme.png" alt="" className={styles.placeholder} />}
-          {slides.map((ph, k) => (
+          {slides.length === 0 && <img src="/brand/embleme-192.png" alt="" className={styles.placeholder} />}
+          {/* Photos empilées : le chargement différé les prendrait toutes. On ne rend que celles déjà vues et la suivante */}
+          {slides.slice(0, step + 2).map((ph, k) => (
             <img
               key={ph.id}
               src={ph.src}

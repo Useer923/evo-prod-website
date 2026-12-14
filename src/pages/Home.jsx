@@ -4,11 +4,12 @@ import About from '../components/sections/About/About'
 import FavStrip from '../components/sections/FavStrip/FavStrip'
 import Pill from '../components/ui/Pill'
 import styles from './Pages.module.css'
+import seo from '../data/seo.json'
 
 function Home() {
   return (
     <main id="contenu">
-      <title>EVO PROD · Photographie et vidéographie</title>
+      <title>{seo['/'].title}</title>
       <Hero />
       <FavStrip />
       <About />
