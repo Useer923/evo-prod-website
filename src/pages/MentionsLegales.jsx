@@ -20,7 +20,7 @@ function MentionsLegales() {
           <div>
             <p>
               EVO PROD, Jules Boucher, entrepreneur individuel (micro-entreprise).<br />
-              SIRET : xxx xxx xxx xxxxx<br />
+              SIRET : <Todo>numéro SIRET</Todo><br />
               Adresse : Villeneuve-la-Garenne (92390)<br />
               Contact : {MAIL}
             </p>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Todo from '../components/ui/Todo'
 import styles from './Pages.module.css'
 
 // Brouillon du 11/12/2026, à faire relire par un juriste (voir RESERVATION.md, partie rétractation)
@@ -18,7 +19,7 @@ function Cgv() {
           <div>
             <p>
               Les prestations sont réalisées par EVO PROD, Jules Boucher, entrepreneur individuel
-              (micro-entreprise), SIRET xxx xxx xxx xxxxx, Villeneuve-la-Garenne (92390).
+              (micro-entreprise), SIRET <Todo>numéro SIRET</Todo>, Villeneuve-la-Garenne (92390).
               Contact : <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>.
             </p>
             <p>
