@@ -1,0 +1,59 @@
+import { test, expect } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+for (const route of ['/', '/portfolio', '/reserver', '/contact', '/mentions-legales', '/cgv']) {
+  test(`page ${route} : titre, aucune erreur, accessibilité`, async ({ page }) => {
+    const errors = []
+    page.on('console', m => m.type() === 'error' && errors.push(m.text()))
+    page.on('pageerror', e => errors.push(e.message))
+
+    const res = await page.goto(route)
+    expect(res.status()).toBe(200)
+    await expect(page.locator('h1')).toBeVisible()
+    expect(new URL(page.url()).pathname).toBe(route)
+
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.filter(v => ['serious', 'critical'].includes(v.impact))).toEqual([])
+    expect(errors).toEqual([])
+  })
+}
+
+test('menu : ordinateur et téléphone', async ({ page }) => {
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'Navigation principale' })
+  for (const [label, path] of [['Portfolio', '/portfolio'], ['Contact', '/contact'], ['Réserver', '/reserver']]) {
+    await nav.getByRole('link', { name: label }).click()
+    await expect(page).toHaveURL(path)
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
+  await page.locator('#menu-mobile').getByRole('link', { name: 'Portfolio' }).click()
+  await expect(page).toHaveURL('/portfolio')
+})
+
+test('réservation : aucun appel à Cal.com avant le clic', async ({ page }) => {
+  const calls = []
+  // Cal.com est coupé : le test vérifie que le site le demande, sans dépendre de leur serveur
+  await page.route(/cal\.com/, route => {
+    calls.push(route.request().url())
+    return route.abort()
+  })
+  await page.goto('/reserver', { waitUntil: 'networkidle' })
+  expect(calls).toEqual([])
+  await expect(page.locator('script[src*="cal.com"], iframe[src*="cal.com"]')).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Choisir un créneau' }).first().click()
+  await expect.poll(() => calls.join()).toContain('app.cal.com')
+})
+
+test('contact : les champs attendus par Netlify', async ({ page }) => {
+  await page.goto('/contact')
+  // Le formulaire affiché, puis sa copie statique (celle que Netlify lit au build)
+  for (const form of ['#root form', 'form[name="contact"]']) {
+    for (const field of ['bot-field', 'name', 'email', 'message']) {
+      await expect(page.locator(`${form} [name="${field}"]`)).toHaveCount(1)
+    }
+  }
+  await expect(page.locator('#root input[name="form-name"]')).toHaveValue('contact')
+})
