@@ -15,6 +15,8 @@ function pagesHead() {
       const home = readFileSync(`${outDir}/index.html`, 'utf8')
       for (const [route, { title, description }] of Object.entries(seo)) {
         if (route === '/') continue
+        // Les textes sont collés tels quels dans des attributs HTML
+        if (/["<&]/.test(title + description)) throw new Error(`seo.json, ${route} : caractère interdit (" < &)`)
         const url = `https://evoproductions.fr${route}`
         const html = home
           .replaceAll(seo['/'].title, title)
