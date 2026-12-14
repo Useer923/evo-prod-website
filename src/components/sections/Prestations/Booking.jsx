@@ -3,10 +3,26 @@ import { Link } from 'react-router-dom'
 import Cal, { getCalApi } from '@calcom/embed-react'
 import styles from './Prestations.module.css'
 
+// getCalApi réussit même si le script de Cal.com ne charge pas : on écoute l'erreur du script.
+// Retenu hors du composant, car le script n'est pas redemandé à la réouverture.
+let calFailed = false
+
 // Monté seulement après le clic sur « Choisir un créneau » : aucun script ni cookie Cal.com avant
 function Booking({ p, onClose }) {
   const [booked, setBooked] = useState(false)
+  const [failed, setFailed] = useState(calFailed)
   const ref = useRef(null)
+
+  useEffect(() => {
+    // Les erreurs de chargement ne remontent pas : écoute en phase de capture
+    const onError = (e) => {
+      if (!e.target.src?.includes('app.cal.com')) return
+      calFailed = true
+      setFailed(true)
+    }
+    window.addEventListener('error', onError, true)
+    return () => window.removeEventListener('error', onError, true)
+  }, [])
 
   // Le calendrier s'ouvre sous les cartes : on y amène le visiteur
   // À l'ouverture puis après la réservation : la page se raccourcit et laisserait le visiteur sur les Options
@@ -53,15 +69,23 @@ function Booking({ p, onClose }) {
             <li><span>Acompte, à régler sous 24 h</span><span>{p.deposit}</span></li>
             <li><span>Reste à payer le jour de la séance</span><span>{p.balance}</span></li>
           </ul>
-          <p className={styles.note}>
-            Choisissez votre créneau ci-dessous. En réservant, vous acceptez les <Link to="/cgv">conditions générales de vente</Link>.
-          </p>
-          <Cal
-            namespace={p.id}
-            calLink={p.calLink}
-            config={{ layout: 'month_view', theme: 'dark' }}
-            className={styles.calendar}
-          />
+          {failed ? (
+            <p className={styles.note} role="alert">
+              Le calendrier ne s'est pas chargé. Rechargez la page, ou <Link to="/contact">écrivez-moi</Link>.
+            </p>
+          ) : (
+            <>
+              <p className={styles.note}>
+                Choisissez votre créneau ci-dessous. En réservant, vous acceptez les <Link to="/cgv">conditions générales de vente</Link>.
+              </p>
+              <Cal
+                namespace={p.id}
+                calLink={p.calLink}
+                config={{ layout: 'month_view', theme: 'dark' }}
+                className={styles.calendar}
+              />
+            </>
+          )}
         </>
       )}
     </section>

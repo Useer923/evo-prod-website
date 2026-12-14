@@ -47,6 +47,38 @@ test('réservation : aucun appel à Cal.com avant le clic', async ({ page }) => 
   await expect.poll(() => calls.join()).toContain('app.cal.com')
 })
 
+test('clavier : visionneuse et menu', async ({ page }) => {
+  await page.goto('/portfolio')
+  const thumb = page.getByRole('button', { name: /^Agrandir/ }).first()
+  await thumb.click()
+  const dialog = page.getByRole('dialog')
+  for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab']) {
+    await page.keyboard.press(key)
+    await expect(dialog.locator(':focus')).toHaveCount(1)
+  }
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(thumb).toBeFocused()
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  const burger = page.locator('[aria-controls="menu-mobile"]')
+  await burger.click()
+  await page.keyboard.press('Escape')
+  await expect(burger).toHaveAttribute('aria-expanded', 'false')
+  await expect(burger).toBeFocused()
+})
+
+test('réservation : message si Cal.com ne charge pas', async ({ page }) => {
+  await page.route(/cal\.com/, route => route.abort())
+  await page.goto('/reserver')
+  const open = page.getByRole('button', { name: 'Choisir un créneau' }).first()
+  await open.click()
+  await expect(page.getByRole('alert')).toContainText('calendrier')
+  await page.getByRole('button', { name: 'Fermer le calendrier' }).click()
+  await open.click()
+  await expect(page.getByRole('alert')).toContainText('calendrier')
+})
+
 test('contact : les champs attendus par Netlify', async ({ page }) => {
   await page.goto('/contact')
   // Le formulaire affiché, puis sa copie statique (celle que Netlify lit au build)
