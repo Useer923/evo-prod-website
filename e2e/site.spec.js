@@ -91,6 +91,17 @@ test('téléphone : la barre Réserver ne double pas le bouton de l’accueil', 
   await expect(bar).toBeVisible()
 })
 
+test('réservation : le carrousel ne charge que la photo affichée et la suivante', async ({ page }) => {
+  // Les autres tests réduisent les animations, ce qui arrête le carrousel
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/reserver')
+  const imgs = page.locator('article').first().locator('img')
+  await expect(imgs).toHaveCount(2)
+  // La suivante doit être chargée avant d'apparaître
+  await expect(imgs).toHaveCount(3, { timeout: 6000 })
+  await expect.poll(() => imgs.nth(1).evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true)
+})
+
 test('contact : les champs attendus par Netlify', async ({ page }) => {
   await page.goto('/contact')
   // Le formulaire affiché, puis sa copie statique (celle que Netlify lit au build)
