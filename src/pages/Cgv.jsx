@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import Todo from '../components/ui/Todo'
 import styles from './Pages.module.css'
 
 // Brouillon du 11/12/2026, à faire relire par un juriste (voir RESERVATION.md, partie rétractation)
@@ -169,13 +168,11 @@ function Cgv() {
         </section>
 
         <section>
-          <h2>10. Réclamation et médiation</h2>
+          <h2>10. Réclamation</h2>
           <div>
             <p>
               Pour toute réclamation, écrivez-moi d'abord à{' '}
-              <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>. Si nous ne trouvons pas de
-              solution, vous pouvez saisir gratuitement le médiateur de la consommation : <Todo>nom, adresse et site du
-              médiateur</Todo>.
+              <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>.
             </p>
             <p>Ces conditions sont soumises au droit français.</p>
           </div>
