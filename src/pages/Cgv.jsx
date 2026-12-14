@@ -18,8 +18,8 @@ function Cgv() {
           <h2>1. Qui vend</h2>
           <div>
             <p>
-              Les prestations sont réalisées par EVO PROD, <Todo>prénom et nom</Todo>, entrepreneur individuel
-              (micro-entreprise), SIRET <Todo>numéro SIRET</Todo>, <Todo>adresse postale</Todo>.
+              Les prestations sont réalisées par EVO PROD, Jules Boucher, entrepreneur individuel
+              (micro-entreprise), SIRET xxx xxx xxx xxxxx, Villeneuve-la-Garenne (92390).
               Contact : <a href="mailto:contact@evoproductions.fr">contact@evoproductions.fr</a>.
             </p>
             <p>
@@ -93,7 +93,7 @@ function Cgv() {
             </p>
             <p>Modèle de formulaire de rétractation :</p>
             <blockquote>
-              À l'attention d'EVO PROD, <Todo>adresse postale</Todo>, contact@evoproductions.fr :
+              À l'attention d'EVO PROD, Villeneuve-la-Garenne (92390), contact@evoproductions.fr :
               je vous notifie par la présente ma rétractation du contrat portant sur la prestation ci-dessous.
               Réservée le : … Nom : … Adresse : … Date : … Signature (si envoi papier) : …
             </blockquote>

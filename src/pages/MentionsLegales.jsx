@@ -19,12 +19,12 @@ function MentionsLegales() {
           <h2>Éditeur du site</h2>
           <div>
             <p>
-              EVO PROD, <Todo>prénom et nom</Todo>, entrepreneur individuel (micro-entreprise).<br />
-              SIRET : <Todo>numéro SIRET</Todo><br />
-              Adresse : <Todo>adresse postale ou de domiciliation</Todo><br />
+              EVO PROD, Jules Boucher, entrepreneur individuel (micro-entreprise).<br />
+              SIRET : xxx xxx xxx xxxxx<br />
+              Adresse : Villeneuve-la-Garenne (92390)<br />
               Contact : {MAIL}
             </p>
-            <p>Directeur de la publication : <Todo>prénom et nom</Todo>.</p>
+            <p>Directeur de la publication : Jules Boucher.</p>
             <p>
               Médiateur de la consommation : <Todo>nom, adresse et site du médiateur</Todo>. Les conditions de vente
               sont détaillées dans les <Link to="/cgv">conditions générales de vente</Link>.
@@ -35,7 +35,7 @@ function MentionsLegales() {
         <section>
           <h2>Hébergement</h2>
           <div>
-            {/* à vérifier sur netlify.com avant mise en ligne (adresse tirée de leur contrat Enterprise) */}
+            {/* adresse confirmée dans leur contrat Enterprise (oct. 2025) ; téléphone introuvable sur leurs pages publiques */}
             <p>
               Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis.
               Site : <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">netlify.com</a>.
@@ -59,7 +59,7 @@ function MentionsLegales() {
           <h2>Données personnelles</h2>
           <div>
             <p>
-              Le responsable du traitement est EVO PROD, <Todo>prénom et nom</Todo>, joignable à {MAIL}.
+              Le responsable du traitement est EVO PROD, Jules Boucher, joignable à {MAIL}.
               Vos données ne sont jamais vendues. Elles ne servent qu'aux usages ci-dessous.
             </p>
             <ul>
