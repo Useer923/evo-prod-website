@@ -1,6 +1,6 @@
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { LINKS } from '../../../data/links'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import styles from './Navbar.module.css'
 
 // « Réserver » devient le bouton d'action ; les autres liens restent du texte
@@ -18,7 +18,19 @@ function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const linkClass = ({ isActive }) => isActive ? styles.active : ''
+  const burgerRef = useRef(null)
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      burgerRef.current.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
+  const linkClass =({ isActive }) => isActive ? styles.active : ''
 
   return (
     <>
@@ -42,6 +54,7 @@ function Navbar() {
             </NavLink>
 
             <button
+              ref={burgerRef}
               className={styles.hamburger}
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
