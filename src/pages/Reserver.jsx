@@ -1,10 +1,11 @@
 import Prestations from '../components/sections/Prestations/Prestations'
 import styles from './Pages.module.css'
+import seo from '../data/seo.json'
 
 function Reserver() {
   return (
     <main id="contenu" className={styles.page}>
-      <title>Réserver une séance · EVO PROD</title>
+      <title>{seo['/reserver'].title}</title>
       <Prestations />
     </main>
   )

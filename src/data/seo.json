@@ -1,0 +1,26 @@
+{
+  "/": {
+    "title": "Photographe et vidéaste dans le 92 · EVO PROD",
+    "description": "Portraits, séances en groupe, événements et clips dans les Hauts-de-Seine, en studio ou en extérieur. L'art de figer ce qui compte."
+  },
+  "/portfolio": {
+    "title": "Portfolio photo, Hauts-de-Seine · EVO PROD",
+    "description": "Portraits, groupes et événements : découvrez mes photos réalisées en studio et sur le terrain."
+  },
+  "/reserver": {
+    "title": "Réserver une séance photo dans le 92 · EVO PROD",
+    "description": "Séance portrait dès 70 €, duo, famille ou groupe dès 99 €. Événements, clips et artisans sur devis ou à partir du prix affiché."
+  },
+  "/contact": {
+    "title": "Contacter un photographe dans le 92 · EVO PROD",
+    "description": "Décrivez-moi votre projet photo ou vidéo. Je vous réponds sous 48 h."
+  },
+  "/mentions-legales": {
+    "title": "Mentions légales · EVO PROD",
+    "description": "Éditeur du site, hébergement et traitement de vos données personnelles."
+  },
+  "/cgv": {
+    "title": "Conditions générales de vente · EVO PROD",
+    "description": "Réservation, acompte, annulation et livraison des séances EVO PROD."
+  }
+}

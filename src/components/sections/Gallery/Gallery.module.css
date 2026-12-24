@@ -97,6 +97,13 @@
   gap: 1rem;
 }
 
+/* La page prérendue a 3 colonnes tant que le JavaScript n'est pas là : sur téléphone, on les empile.
+   Même largeur que le « 640: 1 » de Gallery.jsx */
+@media (max-width: 640px) {
+  .grid { flex-direction: column; }
+  .column { width: auto !important; }
+}
+
 /* ── Photo item ── */
 .item {
   position: relative;

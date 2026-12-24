@@ -1,6 +1,6 @@
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { LINKS } from '../../../data/links'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import styles from './Navbar.module.css'
 
 // « Réserver » devient le bouton d'action ; les autres liens restent du texte
@@ -10,15 +10,33 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
+  // Faux tant que le bouton « Réserver » du premier écran (accueil) n'a pas été dépassé
+  const [pastHeroCta, setPastHeroCta] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+      const cta = document.querySelector('[data-hero-cta]')
+      setPastHeroCta(!cta || cta.getBoundingClientRect().bottom < 0)
+    }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [pathname])
 
-  const linkClass = ({ isActive }) => isActive ? styles.active : ''
+  const burgerRef = useRef(null)
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      burgerRef.current.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
+  const linkClass =({ isActive }) => isActive ? styles.active : ''
 
   return (
     <>
@@ -42,6 +60,7 @@ function Navbar() {
             </NavLink>
 
             <button
+              ref={burgerRef}
               className={styles.hamburger}
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -65,8 +84,9 @@ function Navbar() {
         </div>
       </header>
 
-      {/* Barre fixe en bas sur téléphone, sauf sur Réserver (déjà là) et Contact (elle cacherait le formulaire) */}
-      {pathname !== '/reserver' && pathname !== '/contact' && (
+      {/* Barre fixe en bas sur téléphone, sauf sur Réserver (déjà là) et Contact (elle cacherait le formulaire).
+          Sur l'accueil, elle attend que le bouton du premier écran soit passé, pour ne pas le doubler. */}
+      {pastHeroCta && pathname !== '/reserver' && pathname !== '/contact' && (
         <Link to="/reserver" className={styles.stickyBook}>
           <span aria-hidden="true">→</span> Réserver une séance
         </Link>
