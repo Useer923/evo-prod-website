@@ -402,5 +402,174 @@
     "category": "Événements",
     "title": "Coiffes",
     "alt": "Danseuses en costumes dorés et coiffes sculptées, de profil"
+  },
+  {
+    "id": 76,
+    "src": "/photos/76_dsc00277.webp",
+    "width": 1178,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Lys",
+    "alt": "Main tenant un bouquet de lys blancs le long du corps, fond rouge",
+    "also": "Contenu"
+  },
+  {
+    "id": 77,
+    "src": "/photos/77_dsc00304.webp",
+    "width": 1069,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Offrande",
+    "alt": "Homme tendant un bouquet de lys blancs vers l'objectif, fond rouge",
+    "fav": true
+  },
+  {
+    "id": 78,
+    "src": "/photos/78_dsc00316.webp",
+    "width": 1134,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Varsity",
+    "alt": "Homme de dos en veste verte brodée, lys blancs sur l'épaule, fond rouge",
+    "also": "Contenu",
+    "fav": true
+  },
+  {
+    "id": 79,
+    "src": "/photos/79_dsc00386.webp",
+    "width": 1069,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Secret",
+    "alt": "Homme de dos cachant un bouquet de lys blancs derrière lui, dans la pénombre",
+    "fav": true
+  },
+  {
+    "id": 80,
+    "src": "/photos/80_dsc01793.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "La rose",
+    "alt": "Homme en costume noir, yeux baissés vers une rose rouge",
+    "fav": true
+  },
+  {
+    "id": 81,
+    "src": "/photos/81_dsc01811.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Costume noir",
+    "alt": "Homme en costume noir assis, une rose rouge à la main"
+  },
+  {
+    "id": 82,
+    "src": "/photos/82_dsc01840.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Repli",
+    "alt": "Homme en chemise blanche, tête baissée, une rose rouge contre l'épaule"
+  },
+  {
+    "id": 83,
+    "src": "/photos/83_costume-1.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Pensif",
+    "alt": "Homme en costume bleu rayé, main à la tempe, regard au loin"
+  },
+  {
+    "id": 84,
+    "src": "/photos/84_costume-2.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Mains jointes",
+    "alt": "Homme en costume bleu et cravate, mains jointes, fond sombre",
+    "fav": true
+  },
+  {
+    "id": 85,
+    "src": "/photos/85_chemise-noire.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Portraits",
+    "title": "Chemise noire",
+    "alt": "Homme en chemise noire assis, tête appuyée sur la main, fond gris"
+  },
+  {
+    "id": 86,
+    "src": "/photos/86_dsc01910.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Table d'honneur",
+    "alt": "Table ronde dressée en blanc et vert dans un jardin, centre de table fleuri"
+  },
+  {
+    "id": 87,
+    "src": "/photos/87_dsc01911.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Cristal",
+    "alt": "Verres et couverts dorés sur une table de réception, fleurs blanches au-dessus"
+  },
+  {
+    "id": 88,
+    "src": "/photos/88_dsc01912.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Dentelle",
+    "alt": "Chemin de table en dentelle et voile vert, assiettes dressées"
+  },
+  {
+    "id": 89,
+    "src": "/photos/89_dsc01919.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Événements",
+    "title": "Rubans",
+    "alt": "Chaises blanches nouées de rubans verts autour d'une table fleurie"
+  },
+  {
+    "id": 90,
+    "src": "/photos/90_dsc01951.webp",
+    "width": 1600,
+    "height": 1066,
+    "category": "Événements",
+    "title": "Notre destinée",
+    "alt": "Décor de mariage, fleurs suspendues, bougies et lettres « Notre destinée »"
+  },
+  {
+    "id": 91,
+    "src": "/photos/91_dsc08961.webp",
+    "width": 1087,
+    "height": 1600,
+    "category": "Clips",
+    "title": "Cagoule",
+    "alt": "Homme de profil en cagoule noire, lumière bleue"
+  },
+  {
+    "id": 92,
+    "src": "/photos/92_dsc09092.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Clips",
+    "title": "Penché",
+    "alt": "Homme penché en avant, tresses tombantes, lumière bleue et violette"
+  },
+  {
+    "id": 93,
+    "src": "/photos/93_dsc09148.webp",
+    "width": 1066,
+    "height": 1600,
+    "category": "Clips",
+    "title": "Mouvement",
+    "alt": "Homme les mains devant le visage, lumière violette et effet de flou"
   }
 ]

@@ -51,7 +51,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: marquee 70s linear infinite;
+  animation: marquee 114s linear infinite;
 }
 
 /* Pause au survol et au clavier */

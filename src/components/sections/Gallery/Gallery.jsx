@@ -7,6 +7,7 @@ import styles from './Gallery.module.css'
 const CATEGORIES = ['Tous', 'Portraits', 'Groupes', 'Événements', 'Contenu']
 
 import { srcSet } from '../../../utils/srcSet'
+import { inCategory } from '../../../utils/inCategory'
 
 const BREAKPOINTS = {
   default: 3,
@@ -15,8 +16,8 @@ const BREAKPOINTS = {
 }
 
 // « Tous » répartit chaque catégorie régulièrement sur toute la grille (les 9 groupes ne sont
-// pas tous en haut) ; ordre fixe plutôt qu'aléatoire, pour que la grille ne change pas à chaque visite
-const MIXED = CATEGORIES.slice(1)
+// pas tous en haut), y compris les clips, sans filtre tant qu'ils sont peu nombreux ; ordre fixe plutôt qu'aléatoire, pour que la grille ne change pas à chaque visite
+const MIXED = [...new Set(photos.map(p => p.category))]
   .flatMap(c => {
     const list = photos.filter(p => p.category === c)
     return list.map((p, i) => ({ p, at: (i + 0.5) / list.length }))
@@ -28,7 +29,7 @@ function Gallery() {
   const [activeFilter, setActiveFilter] = useState('Tous')
   const [index, setIndex] = useState(null)
 
-  const list = activeFilter === 'Tous' ? MIXED : photos.filter(p => p.category === activeFilter)
+  const list = activeFilter === 'Tous' ? MIXED : photos.filter(p => inCategory(p, activeFilter))
 
   const current = index === null ? null : list[index]
 

@@ -5,6 +5,7 @@ import data from '../../../data/prestations.json'
 import photos from '../../../data/photos.json'
 import Price from '../../ui/Price'
 import { srcSet } from '../../../utils/srcSet'
+import { inCategory } from '../../../utils/inCategory'
 import Booking from './Booking'
 import styles from './Prestations.module.css'
 
@@ -24,7 +25,7 @@ function BookButton({ prestation, onBook }) {
   )
 }
 
-const slidesFor = category => photos.filter(ph => ph.category === category)
+const slidesFor = category => photos.filter(ph => inCategory(ph, category))
 
 // Fondu enchaîné toutes les 4 s, en pause au survol, désactivé si mouvement réduit
 function Card({ p, onBook }) {
